@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De l’idée jusqu’à l’action — Startup Tunisie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--bg:#04100f;--ink:#eef3ef;--mut:#a9bdb6;--gold:#d9b872;--gold2:#f3e3b8;--teal:#3fbf9b;--red:#d62839;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.app{position:relative;max-width:none;margin:0;padding:0;height:100vh;height:100dvh}
+.top{display:none}
+.stage{container-type:size;position:relative;height:100%;overflow:hidden;background:radial-gradient(ellipse at 72% 26%,#237368 0%,#0e3d39 38%,#061b19 72%,#030c0b 100%)}
+.vig{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.5))}
+.clouds i{position:absolute;left:-25%;bottom:-12%;width:150%;height:42%;filter:blur(22px);opacity:.8;background:radial-gradient(ellipse at 25% 60%,rgba(255,255,255,.3),transparent 60%),radial-gradient(ellipse at 70% 45%,rgba(205,235,228,.26),transparent 55%);animation:drift 38s ease-in-out infinite alternate}
+.clouds i:nth-child(2){bottom:-20%;animation-duration:55s;animation-direction:alternate-reverse;opacity:.6}
+.clouds i:nth-child(3){bottom:2%;height:26%;opacity:.25;animation-duration:70s}
+@keyframes drift{to{transform:translateX(12%)}}
+.nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;font-size:clamp(10px,1.05cqw,14px)}
+.logo{font:600 2em "Cormorant Garamond",Georgia,serif;color:var(--gold2);letter-spacing:.03em}
+.nav div{display:flex;gap:1.05em;background:rgba(5,18,16,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.55em 1.2em;border-radius:99px;border:1px solid rgba(255,255,255,.08)}
+.nav button{background:none;border:0;color:var(--mut);padding:.3em 0;border-bottom:1px solid transparent;transition:.3s}
+.nav button.on,.nav button:hover{color:var(--gold2);border-color:var(--gold)}
+.obj{position:absolute;z-index:2;font-size:clamp(8px,1.15cqw,15px);width:18em;height:9em;perspective:75em;top:38%;right:14%;transform:scale(1.7);transition:right 1.6s,top 1.6s,opacity 1.4s,transform 1.6s;--mx:0;--my:0;--ry:-28deg}
+.obj:not([data-s="0"]){right:50%;top:36%;opacity:.3;transform:translateX(50%) scale(1.5)}
+.obj[data-s="1"]{--ry:-40deg}.obj[data-s="2"]{--ry:-70deg}.obj[data-s="5"]{--ry:18deg}.obj[data-s="6"]{--ry:62deg}.obj[data-s="7"]{--ry:118deg}.obj[data-s="8"]{--ry:-22deg}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(-20deg + var(--my)*-7deg)) rotateY(calc(var(--ry) + var(--mx)*12deg));transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.box{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.2em)}}
+.f{position:absolute;display:block;background:linear-gradient(135deg,#15624e,#0a3b30);border:1px solid rgba(217,184,114,.6)}
+.fr,.bk,.lid{width:18em;height:9em}
+.fr{transform:translateZ(7em)}.bk{transform:rotateY(180deg) translateZ(7em)}
+.fr:after{content:"";position:absolute;left:50%;top:36%;width:2.4em;height:.55em;margin-left:-1.2em;background:var(--gold);border-radius:3px}
+.lf,.rt{width:14em;height:9em;left:2em}
+.lf{transform:rotateY(-90deg) translateZ(9em)}.rt{transform:rotateY(90deg) translateZ(9em)}
+.bt{width:18em;height:14em;top:-2.5em;transform:rotateX(90deg) translateZ(-4.5em)}
+.in{width:17em;height:13em;left:.5em;top:-2em;background:linear-gradient(#f1e6d0,#d6c6a2);transform:rotateX(90deg) translateZ(-3.4em)}
+.lid{display:grid;place-items:center;transform:translate3d(0,-8.4em,-7em) rotateX(-10deg)}
+.lid:after{content:"AgriSense";font:600 1.6em "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.2em}
+.seal{position:absolute;left:50%;top:50%;width:6.4em;height:6.4em;margin:-3.2em 0 0 -3.2em;border-radius:50%;display:grid;place-items:center;font:600 3.2em "Cormorant Garamond",Georgia,serif;color:#4a3406;background:radial-gradient(circle at 35% 30%,#fff4cf,#e0be72 45%,#9d7a2c);box-shadow:0 0 3em rgba(217,184,114,.6),inset 0 0 0 .35em rgba(255,255,255,.25);transform:translateY(-3.6em) rotateY(calc(var(--ry)*-1 - var(--mx)*12deg)) rotateX(calc(20deg + var(--my)*7deg));transition:transform 1.6s cubic-bezier(.2,.8,.2,1);animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -.9em}}
+.scene{position:absolute;inset:0;z-index:3;padding:76px 5% 84px;opacity:0;visibility:hidden;transform:translateY(2%);transition:opacity .8s,transform .8s,visibility .8s;font-size:clamp(11px,min(1.5cqw,2.4cqh),24px);overflow:auto;display:flex;flex-direction:column}
+.scene.on{opacity:1;visibility:visible;transform:none}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:4.8em}h2{font-size:2.8em}h3{font-size:1.5em}
+em{font-style:italic;color:var(--gold2)}
+.lead{color:var(--mut);font-size:1.1em;margin:.5em 0 1em;max-width:60ch}
+.quote{font:italic 500 1.45em "Cormorant Garamond",Georgia,serif;color:var(--gold2);border-left:2px solid var(--gold);padding-left:.9em;margin:0 0 1.3em;max-width:34ch}
+.rv{opacity:0;transform:translateY(14px)}
+.scene.on .rv{opacity:1;transform:none;transition:opacity .8s calc(var(--i,0)*.14s + .4s),transform .8s calc(var(--i,0)*.14s + .4s)}
+.btn{background:linear-gradient(#ecd193,#c29a4a);color:#2a1d02;border:0;border-radius:2px;padding:.85em 2em;font-weight:500;letter-spacing:.06em}
+.btn:hover{filter:brightness(1.08)}
+.st,.crit,.tab,.bc,.dc,.pdet,.gauge,.flow div,.chip,.road button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:center;flex:1}
+.road{display:flex;align-items:center;margin-top:auto;padding-top:1em}
+.road button{padding:.55em .8em;text-align:center;min-width:6em;transition:.3s}
+.road button:hover{border-color:var(--gold)}
+.road b{display:block;font-size:1.5em}
+.road hr{flex:1;border:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 .3em}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:3%;flex:1;min-height:0}
+.list,.side{display:flex;flex-direction:column;gap:.45em}
+.st{display:flex;gap:.7em;align-items:center;text-align:left;padding:.5em .8em;transition:.4s}
+.st .n{flex:none;width:1.9em;height:1.9em;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:1.2em;transition:.3s}
+.st.on{border-color:var(--gold);background:rgba(217,184,114,.14);transform:translateX(8px)}
+.st.on .n{background:var(--gold);color:#2a1d02}
+.st.done .n{background:var(--teal);border-color:var(--teal);color:#04100f}
+.st small{display:block;color:var(--mut)}
+.doc{background:#fffdf6;color:#1b2a3a;border-radius:3px;padding:1.2em 1.4em;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.5);align-self:start}
+.doc.pop,.pdet.pop{animation:pop .7s}
+@keyframes pop{from{opacity:0;transform:translateY(20px) rotate(-1.5deg)}}
+.dh{font-size:.8em;letter-spacing:.04em;color:#8a7f60;border-bottom:2px double #c9bf9f;padding-bottom:.4em;margin-bottom:.7em}
+.doc h3{font-size:1.5em;margin-bottom:.3em}
+.doc p{margin:.2em 0 .7em;font-size:.95em;color:#41546a}
+.fr2,.doc .fr{display:flex;justify-content:space-between;gap:1em;border-bottom:1px dashed #cfc7ad;padding:.35em 0}
+.doc .fr{position:static;width:auto;height:auto;transform:none}
+.doc .fr:after{display:none}
+.doc .fr span{color:#6b7a8c}
+.stamp{position:absolute;right:1em;bottom:1em;border:3px solid var(--red);color:var(--red);border-radius:6px;padding:.15em .6em;font-weight:500;transform:rotate(-9deg);animation:stamp .5s .5s both}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-20deg)}to{opacity:.9;transform:scale(1) rotate(-9deg)}}
+.crit{display:flex;gap:.7em;align-items:center;text-align:left;width:100%;padding:.5em .8em;transition:.3s}
+.crit .bx{flex:none;width:1.5em;height:1.5em;border:1px solid var(--gold);display:grid;place-items:center;color:transparent;transition:.3s}
+.crit.ok{border-color:var(--teal);background:rgba(63,191,155,.14)}
+.crit.ok .bx{background:var(--teal);border-color:var(--teal);color:#04100f}
+.gauge{padding:.9em 1.1em}
+.bar{height:3px;background:rgba(255,255,255,.18);margin-top:.6em}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .6s}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}
+.flow div{text-align:center;padding:.6em .3em;opacity:.4;transition:.5s}
+.flow div.on{opacity:1;border-color:var(--gold);transform:translateY(-4px)}
+.flow b{display:block;font-size:1.5em}
+.cert{display:none;align-items:center;gap:.8em;background:linear-gradient(#ecd193,#c29a4a);color:#2a1d02;padding:.8em 1.1em;font-weight:500}
+.cert.on{display:flex;animation:pop .7s}
+.cert b{font-size:2em}
+.note{color:var(--mut);font-size:.85em;margin-top:auto;padding-top:.6em}
+.tabs{display:flex;gap:.5em;margin-bottom:.9em;flex-wrap:wrap}
+.tab{padding:.5em 1.3em;transition:.3s}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#2a1d02}
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+.bc{padding:1.1em;animation:pop .6s backwards;animation-delay:calc(var(--k)*.12s)}
+.bc b.ic{font-size:2em;display:block;margin-bottom:.3em}
+.bc h3{margin-bottom:.3em}
+.bc p{margin:0;color:var(--mut)}
+.pipe{display:flex;align-items:flex-start;position:relative;margin:.5em 0 1em}
+.pipe:before{content:"";position:absolute;left:5%;right:5%;top:1.7em;height:1px;background:rgba(255,255,255,.25)}
+.pipe .fill{position:absolute;left:5%;top:1.7em;height:2px;background:var(--gold);width:0;transition:width .9s}
+.pp{position:relative;flex:1;text-align:center;background:none;border:0;padding:0 .2em}
+.pp b{display:grid;place-items:center;width:3.4em;height:3.4em;margin:0 auto .4em;border-radius:50%;background:#0b2a26;border:1px solid var(--gold);transition:.5s}
+.pp.on b,.pp.done b{background:var(--gold);color:#2a1d02}
+.pp.on b{transform:scale(1.2);box-shadow:0 0 2em rgba(217,184,114,.6)}
+.pdet{padding:1em 1.2em;min-height:6.5em}
+.pdet p{margin:.3em 0 0;color:var(--mut)}
+.chips{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.9em}
+.chip{padding:.4em 1em;border-radius:999px}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em}
+.dc{padding:.9em}
+.dc h3{margin-bottom:.5em}
+.dc div{background:rgba(0,0,0,.25);padding:.4em .6em;margin-bottom:.4em;display:flex;gap:.5em;border-left:2px solid var(--teal)}
+.dl{font-size:.8em}.recv{width:100%;box-sizing:border-box;flex:none;margin-top:.4em;border-top:1px solid var(--gold);padding-top:.6em;display:grid;gap:.5em}.recv .vh{display:flex;align-items:center;justify-content:space-between;gap:1em}.recv .vt{white-space:nowrap;font:italic 500 1.4em "Cormorant Garamond",Georgia,serif;color:var(--gold2)}.recv .btn{padding:.35em 1em}
+.vg{display:grid;grid-template-columns:repeat(5,1fr);gap:.6em}.vc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-left:2px solid var(--gold);padding:.45em .7em;font-size:.82em;line-height:1.25;backdrop-filter:blur(10px)}.vc b{display:block;font-weight:600;color:var(--ink);margin-bottom:.15em}.vc span{color:var(--mut)}
+@media (max-width:820px){.vg{grid-template-columns:1fr 1fr}}
+.final{margin-top:auto;display:flex;align-items:center;gap:1em;border-top:1px solid var(--gold);padding-top:.9em;font:italic 500 1.3em "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+.final b{font-size:2em}
+.final .btn{font:500 .8em Jost,sans-serif}
+.ctl{display:flex;align-items:center;gap:.6em;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.ctl button{background:rgba(255,255,255,.06);border:1px solid rgba(217,184,114,.4);color:var(--gold2);padding:.4em 1.1em}
+.dots{display:flex;gap:.5em}
+.dots button{width:12px;height:12px;padding:0;border-radius:50%}
+.dots button.on{background:var(--gold)}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:7}
+@media (max-width:820px){
+
+.scene{font-size:13px;padding:64px 4% 84px}.nav div{display:none}
+h1{font-size:3em}h2{font-size:2.2em}.hero,.cols{grid-template-columns:1fr}
+.obj{font-size:7px;top:58%;right:16%}.obj:not([data-s="0"]){top:52%}
+.ben,.dl{grid-template-columns:1fr}.road{overflow-x:auto}
+.pipe{flex-wrap:wrap;gap:.6em}.pipe:before,.pipe .fill{display:none}.pp{flex:1 1 30%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.app-w{background:#f4f7f5;color:#17302a;border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);font-size:.84em;flex:1;min-height:0;display:flex;flex-direction:column}
+.tb{background:#e3e9e6;padding:.5em .8em;display:flex;align-items:center;gap:.4em}
+.tb i{width:.8em;height:.8em;border-radius:50%;background:#e5655a}.tb i:nth-child(2){background:#e8bd4a}.tb i:nth-child(3){background:#58c06a}
+.tb span{margin-left:1em;background:#fff;border-radius:6px;padding:.15em 1em;color:#5b6f68;flex:1;max-width:28em}
+.ab{display:flex;flex:1;min-height:0}
+.ab aside{width:13em;flex:none;background:#0f3b31;color:#cfe5dc;padding:1em .7em;display:flex;flex-direction:column;gap:.3em}
+.lg{font:600 1.5em "Cormorant Garamond",Georgia,serif;color:#f3e3b8;margin-bottom:.7em}
+.ab aside a{padding:.5em .7em;border-radius:6px;display:flex;justify-content:space-between}
+.ab aside a.on{background:rgba(255,255,255,.14);color:#fff}
+.ab aside b{background:#e5655a;color:#fff;border-radius:99px;padding:0 .5em;font-size:.85em}
+.ab main{flex:1;padding:.9em 1.1em;overflow:hidden;display:flex;flex-direction:column;gap:.7em;min-width:0}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.hd b{font-size:1.25em}.hd small{color:#5b6f68}
+.live{color:#1f8a5b;font-weight:500}.live:before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#1f8a5b;margin-right:.4em;animation:pl 1.5s infinite}
+@keyframes pl{50%{opacity:.2}}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em}
+.kp div,.card{background:#fff;border:1px solid #dfe8e4;border-radius:8px;padding:.6em .85em;min-width:0}
+.kp small{color:#5b6f68;display:block}.kp b{font-size:1.7em;font-weight:500}
+.mid{display:grid;grid-template-columns:1.4fr 1fr;gap:.7em;flex:1;min-height:0}
+.card h4{margin:0 0 .4em;font:500 1em Jost,sans-serif}
+.ln{fill:none;stroke:#1f8a5b;stroke-width:3;stroke-dasharray:700;stroke-dashoffset:700}
+.scene.on .ln{animation:dr 2.6s .9s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.tr{display:grid;grid-template-columns:1.5fr .6fr 1fr;gap:.5em;padding:.3em 0;border-bottom:1px solid #edf2ef;align-items:center}
+.pg,.pw,.ps{border-radius:99px;padding:.05em .7em;font-size:.85em;text-align:center}
+.pg{background:#dcf3e7;color:#1b6e48}.pw{background:#fde8d6;color:#a4530f}.ps{background:#fff3c4;color:#7c6200}
+.ia{background:#0f3b31;color:#fff;border-radius:8px;padding:.6em .9em;display:flex;align-items:center;gap:1em}
+.ia button{margin-left:auto;background:#f3e3b8;color:#2a1d02;border:0;border-radius:6px;padding:.5em 1.1em;font-weight:500;flex:none}
+@media (max-width:820px){.ab aside{display:none}.kp{grid-template-columns:repeat(2,1fr)}.mid{grid-template-columns:1fr}.app-w{flex:none}}
+
+.ctl{position:absolute;left:0;right:0;bottom:14px;z-index:9;margin:0;pointer-events:none}
+.ctl>*{pointer-events:auto}
+.ctl button{background:rgba(4,16,15,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ctl .dots button{background:rgba(255,255,255,.15)}.ctl .dots button.on{background:var(--gold)}
+.obj{font-size:clamp(8px,min(1.35cqw,2.2cqh),20px);width:20em;height:12em;perspective:90em}
+.obj[data-s="0"]{right:7%;top:39%;opacity:1;transform:scale(1.2)}
+.obj:not([data-s="0"]){right:50%;top:42%;opacity:.38;transform:translateX(50%) scale(1.45)}
+.obj[data-s="0"]{--ry:-24deg}.obj[data-s="1"]{--ry:-30deg}.obj[data-s="2"]{--ry:-34deg}.obj[data-s="5"]{--ry:-8deg}.obj[data-s="6"]{--ry:12deg}.obj[data-s="7"]{--ry:20deg}.obj[data-s="8"]{--ry:30deg}.obj[data-s="9"]{--ry:-16deg}.obj[data-s="10"]{--ry:-4deg}.obj[data-s="11"]{--ry:6deg}
+.rig{transform:rotateX(calc(-16deg + var(--my)*-6deg)) rotateY(calc(var(--ry) + var(--mx)*10deg))}
+.sh{position:absolute;left:50%;top:50%;width:36em;height:22em;margin:-11em 0 0 -18em;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);transform:translateY(9.5em) rotateX(90deg)}
+.lap{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:bob 7s ease-in-out infinite}
+.lap i{position:absolute;display:block;background:linear-gradient(#d8ded9,#a7b0ac)}
+.bs{width:20em;height:13em;margin:-6.5em 0 0 -10em;transform:translateY(3em) rotateX(90deg);border-radius:.5em}
+.bs:before{content:"";position:absolute;inset:.8em 1em 3.8em;border-radius:.3em;background:repeating-linear-gradient(90deg,transparent 0 .85em,#8f9a96 .85em .95em),repeating-linear-gradient(0deg,transparent 0 .85em,#8f9a96 .85em .95em),#1f2a27}
+.bs:after{content:"";position:absolute;left:50%;bottom:.6em;width:6em;height:2.8em;margin-left:-3em;border:1px solid #8f9a96;border-radius:.4em}
+.bf{width:20em;height:.8em;margin:-.4em 0 0 -10em;transform:translate3d(0,3.4em,6.5em);border-radius:0 0 .6em .6em}
+.bl,.br{width:13em;height:.8em;margin:-.4em 0 0 -6.5em}
+.bl{transform:translate3d(-10em,3.4em,0) rotateY(-90deg)}.br{transform:translate3d(10em,3.4em,0) rotateY(90deg)}
+.sc{position:absolute;width:20em;height:12.6em;margin:-12.6em 0 0 -10em;transform-origin:50% 100%;transform:translate3d(0,3em,-6.5em) rotateX(12deg);background:#0d1513;border:.45em solid #1c2623;border-radius:.7em .7em .2em .2em;box-shadow:0 0 3em rgba(63,191,155,.3);overflow:hidden}
+.scr{position:absolute;inset:0;display:flex;background:#f4f7f5;color:#17302a}
+.sl{width:3em;background:#0f3b31;color:#f3e3b8;display:flex;flex-direction:column;align-items:center;gap:.5em;padding:.5em 0}
+.sl u{width:1.4em;height:.35em;border-radius:3px;background:rgba(255,255,255,.35)}
+.sm{flex:1;padding:.6em;display:flex;flex-direction:column;gap:.5em;min-width:0}
+.sk{display:flex;gap:.4em}
+.sk b{flex:1;background:#fff;border:1px solid #dfe8e4;border-radius:.3em;font:500 1.1em Jost,sans-serif;padding:.3em}
+.sm svg{flex:1;min-height:0;background:#fff;border-radius:.3em;border:1px solid #dfe8e4}
+.ln2{fill:none;stroke:#1f8a5b;stroke-width:2;stroke-dasharray:300;animation:dr2 5s ease-in-out infinite}
+@keyframes dr2{0%{stroke-dashoffset:300}60%,100%{stroke-dashoffset:0}}
+.sbar u{display:block;height:.45em;border-radius:3px;background:#dfe8e4;margin-top:.3em;position:relative}
+.sbar u:after{content:"";position:absolute;inset:0;width:var(--w);background:#1f8a5b;border-radius:3px}
+.ph{position:absolute;left:50%;top:50%;width:5.4em;height:10.6em;margin:-5.3em 0 0 -2.7em;transform:translate3d(14em,.8em,4em) rotateY(-14deg);background:#f4f7f5;border:.3em solid #1c2623;border-radius:1em;box-shadow:0 1.2em 2.5em rgba(0,0,0,.45);overflow:hidden;animation:fl 5s -1s ease-in-out infinite}
+.pi{position:absolute;inset:0;padding:.8em .5em;display:flex;flex-direction:column;align-items:center;gap:.6em;font-size:.8em;color:#17302a}
+.pi small{font:600 1.3em "Cormorant Garamond",serif}
+.gg{width:5.4em;height:5.4em;border-radius:50%;background:conic-gradient(#1f8a5b 0 37%,#dfe8e4 0);display:grid;place-items:center}
+.gg:after{content:"37 %";width:72%;height:72%;border-radius:50%;background:#f4f7f5;display:grid;place-items:center;font-weight:500}
+.pw2{background:#fde8d6;color:#a4530f;border-radius:99px;padding:.1em .8em}
+.bt2{background:#0f3b31;color:#f3e3b8;border-radius:.5em;padding:.4em 1.2em}
+.fc{position:absolute;left:50%;top:50%;padding:.6em .9em;border-radius:.6em;background:rgba(255,255,255,.93);color:#17302a;font-size:.95em;white-space:nowrap;box-shadow:0 1em 2.5em rgba(0,0,0,.4);opacity:0;translate:0 1.2em;transition:opacity .9s,translate .9s}
+.fc b{display:block;font-size:1.25em;font-weight:500}
+.c1,.c5{transform:translate3d(-24em,0,7em)}.c2,.c4{transform:translate3d(-24em,-5em,7em)}
+.c3{transform:translate3d(8em,-9em,8em);background:linear-gradient(#ecd193,#c29a4a);color:#2a1d02}
+.obj[data-s="0"] .c1,.obj[data-s="0"] .c3,.obj[data-s="2"] .c1,.obj[data-s="5"] .c2,.obj[data-s="6"] .c3,.obj[data-s="6"] .c1,.obj[data-s="7"] .c3,.obj[data-s="8"] .c5,.obj[data-s="9"] .c4,.obj[data-s="10"] .c4,.obj[data-s="11"] .c3,.obj[data-s="11"] .c1{opacity:1;translate:0 0}
+.sw{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translate3d(-8em,-13.5em,3em)}
+.seal{transform:rotateY(calc(var(--ry)*-1 - var(--mx)*10deg)) rotateX(calc(16deg + var(--my)*6deg))}
+@media (max-width:820px){.obj{font-size:6.5px}.obj[data-s="0"]{right:6%;top:52%}.c1,.c5,.c2,.c4{transform:translate3d(-16em,0,7em)}}
+
+.obj[data-s="1"],.obj[data-s="7"],.obj[data-s="10"]{opacity:.1}
+.mmg{display:grid;grid-template-columns:1.75fr 1fr;gap:2.5%;flex:1;min-height:0}
+.mm{position:relative;min-height:0;border:1px solid rgba(78,224,193,.28);border-radius:12px;background:radial-gradient(rgba(78,224,193,.2) 1px,transparent 1.3px) 0 0/22px 22px,rgba(3,18,17,.6);overflow:hidden}
+.mm svg{position:absolute;inset:0;width:100%;height:100%}
+.mm path{fill:none;stroke:rgba(78,224,193,.7);stroke-width:1.6;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.mm path.lf{stroke:rgba(78,224,193,.32)}
+.mm path.on{stroke:var(--gold);stroke-width:2.2}
+.scene.on .mm path{animation:dr3 1.2s calc(var(--d)*.12s + .7s) forwards}
+@keyframes dr3{to{stroke-dashoffset:0}}
+.mn{position:absolute;transform:translate(-50%,-50%);transition:.4s;cursor:pointer}
+.mn.c{width:9.5em;height:9.5em;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#2fae97,#0d4a41);border:2px solid #4ee0c1;box-shadow:0 0 2.5em rgba(78,224,193,.5);cursor:default;animation:glw 3.5s ease-in-out infinite}
+@keyframes glw{50%{box-shadow:0 0 4em rgba(78,224,193,.8)}}
+.mn.c b{font:600 1.6em "Cormorant Garamond",Georgia,serif;color:#fff;line-height:1}
+.mn.c small{display:block;color:#bfeee3;font-size:.8em;margin-top:.3em}
+.mn.b{display:flex;align-items:center;gap:.5em;width:11.5em;padding:.45em .8em .45em .5em;border-radius:999px;background:rgba(4,22,20,.9);border:1.5px dashed #4ee0c1;font-weight:500;font-size:.92em;line-height:1.15;text-align:left}
+.mn.b i{font-style:normal;flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:#4ee0c1;color:#04100f;font-weight:700}
+.mn.b.on{border:1.5px solid var(--gold);box-shadow:0 0 1.6em rgba(217,184,114,.55);background:rgba(40,30,6,.9)}
+.mn.b.on i{background:var(--gold)}
+.mn.l{padding:.25em .8em;font-size:.82em;white-space:nowrap;border-radius:999px;background:rgba(78,224,193,.12);border:1px solid rgba(78,224,193,.5);color:#bfeee3}
+.mn.l.on{background:var(--gold);color:#2a1d02;border-color:var(--gold)}
+.mmp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:1em 1.2em;overflow:auto;min-height:0}
+.mh{display:flex;gap:.7em;align-items:center}
+.mh h3{font-size:1.7em}
+.nm{flex:none;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a1d02;font-weight:700}
+.mmp section{margin-top:.8em;padding:.2em 0 .2em .8em;border-left:2px solid rgba(78,224,193,.4);transition:.3s}
+.mmp section.hl{border-color:var(--gold);background:rgba(217,184,114,.09)}
+.mmp section b{color:var(--gold2);font-weight:500}
+.mmp ul{margin:.3em 0 0;padding-left:1.1em;color:var(--mut)}
+.mmp li{margin:.15em 0}
+@media (max-width:820px){.mmg{grid-template-columns:1fr}.mm{height:340px;flex:none}.mn.l,.mm path.lf{display:none}.mn.b{width:8.5em;font-size:.8em}.mn.c{width:7em;height:7em}}
+
+.mxw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.mxi{position:relative;container-type:inline-size;flex:none;aspect-ratio:16/9;width:min(90cqw,calc((100cqh - 150px)*1.7778));background:#efefef radial-gradient(rgba(20,40,60,.12) 1px,transparent 1.3px) 0 0/22px 22px;border-radius:14px;overflow:hidden;color:#111;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.mxc{position:absolute;inset:0;font-size:max(8px,.9cqw)}
+.mxc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
+.ar{fill:none;stroke:#111;stroke-width:1.8;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-width .3s,opacity .3s}
+.ar.big{stroke-width:2.6}
+.scene.on .ar{animation:dr3 1.1s calc(var(--d)*.15s + .5s) forwards}
+.mxi.dim .ar:not(.sel),.mxi.dim .lb:not(.sel){opacity:.35}
+.ar.sel{stroke-width:3.4}
+.tt{position:absolute;width:41%;height:11.5%;transform:translate(-50%,-50%) rotate(-1deg);z-index:2}
+.tt i{position:absolute;inset:0;background:#7fd0d0;border-radius:3em 8em 3em 6em}
+.tt i+i{background:#5cc4c4;inset:-7% -2% 7% 4%;border-radius:6em 2em 7em 3em;opacity:.8}
+.tt span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.7em;font:700 2.3em Jost,sans-serif}
+.tt u{width:1.5em;height:1.5em;border-radius:50%;background:conic-gradient(#e11d48,#7c3aed,#2563eb,#e11d48);-webkit-mask:radial-gradient(circle,transparent 36%,#000 38%);mask:radial-gradient(circle,transparent 36%,#000 38%)}
+.yb{position:absolute;width:15.5%;height:25%;transform:translate(-50%,-50%);background:#ffc20e;border-radius:55% 45% 52% 48%/48% 54% 46% 52%;display:grid;place-items:center;z-index:2;animation:glw2 4s ease-in-out infinite}
+@keyframes glw2{50%{box-shadow:0 0 0 1.2em rgba(255,194,14,.28)}}
+.yb svg{width:72%}
+.pk{position:absolute;width:26%;height:12.5%;transform:translate(-50%,-50%);background:#ee9ac4;clip-path:polygon(0 30%,6% 8%,24% 16%,48% 2%,72% 14%,94% 4%,100% 40%,97% 88%,76% 96%,50% 88%,26% 100%,4% 90%);display:grid;place-items:center;text-align:center;z-index:2}
+.pk b{display:block;font:800 3.1em Jost,sans-serif;line-height:1}
+.pk small{display:block;font-size:1.7em;font-weight:500}
+.nd{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0 1.6em;border:.25em dashed;border-radius:50%;background:#f4f4f4;text-align:center;font-weight:700;font-size:1.15em;line-height:1.15;cursor:pointer;transition:.3s;z-index:2}
+.nd.sel{background:#fff;box-shadow:0 .5em 2em rgba(0,0,0,.22);transform:translate(-50%,-50%) scale(1.07)}
+.nn{position:absolute;transform:translate(-50%,-50%);width:3.6em;height:3.6em;border:.15em solid;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:3}
+.nn b{font:600 2.1em Jost,sans-serif}
+.ni{position:absolute;transform:translate(-50%,-50%);font-size:2.6em;z-index:3}
+.lb{position:absolute;text-align:center;line-height:1.25;transition:.35s;z-index:2;padding:.2em .4em;border-radius:.8em;cursor:pointer}
+.lb b{display:block;color:#f0373a;font-size:1.12em}
+.lb span{display:block;font-weight:600}
+.lb.sel{background:#fff;box-shadow:0 .5em 1.6em rgba(0,0,0,.2);transform:scale(1.05);z-index:4}
+.g{color:#15a362;font-style:normal;font-weight:700}
+.nf{border-radius:1.2em;border-style:solid;border-width:.22em;padding:.3em .9em;box-sizing:border-box}.nf small{display:block;font-weight:500;font-size:.74em;line-height:1.25;margin-top:.3em;color:#333}
+.cs{background:#fff;border:.16em solid;border-radius:1em;padding:.4em .7em;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;text-align:center}.cs>b{font-size:1.05em}
+.ch{display:flex;align-items:stretch;gap:.35em;margin-top:.45em}.cb{flex:1;display:grid;place-items:center;background:#f6f8ff;border:.14em solid;border-radius:.7em;padding:.35em .3em;font-weight:600;font-size:.95em;line-height:1.15}.ch i{align-self:center;font-style:normal;font-weight:800;font-size:1.25em}
+.mxt{position:absolute;left:2%;bottom:1.5%;font-size:1em;color:#556;z-index:5}
+.road button{min-width:4.6em;padding:.4em .5em}
+.gp{background:#fff;color:#1d2a3a;font-size:.9em}
+.gh{background:#1d3b66;color:#fff;display:flex;align-items:center;gap:1em;padding:.55em 1em;border-bottom:.25em solid #d62839}
+.gp.pat .gh{background:#0b4f5c}
+.gh .sim{margin-left:auto;background:#f3e3b8;color:#2a1d02;border-radius:99px;padding:0 .8em;font-size:.85em}
+.stp{display:flex;background:#f1f5f9;border-bottom:1px solid #dbe3ec}
+.stp button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:.5em;color:#5b6f85;font-weight:500}
+.stp button.on{color:#1d3b66;border-color:#d62839;background:#fff}
+.stp button.done{color:#1b8f63}
+.pbody{display:grid;grid-template-columns:1.5fr 1fr;flex:1;min-height:0}
+.pform{padding:.8em 1.2em;overflow:auto}
+.pas{background:#f6f8fb;border-left:1px solid #dbe3ec;padding:.8em 1.1em;overflow:auto}
+.pform h4,.pas h4{margin:.1em 0 .6em;font:600 1.5em "Cormorant Garamond",Georgia,serif;color:#1d3b66}
+.fld{display:flex;flex-direction:column;gap:.15em;margin-bottom:.5em}
+.fld label{font-weight:500;color:#41546a}
+.fld input,.fld select,.fld textarea{font:inherit;border:1px solid #c5d0dc;border-radius:5px;padding:.3em .6em;background:#fff;color:#1d2a3a}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.cd{display:flex;gap:.6em;padding:.35em 0;border-bottom:1px solid #e5ebf2;align-items:flex-start}
+.cd s{flex:none;text-decoration:none;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.9em;background:#c5d0dc}
+.cd s.ok{background:#1b8f63}.cd s.ko{background:#d62839}.cd s.wa{background:#e0a100}
+.cd small{display:block;color:#6b7c90}
+.pform small{color:#6b7c90}
+.pbtn{background:#1d3b66;color:#fff;border:0;border-radius:6px;padding:.5em 1.3em;font-weight:500}
+.gp.pat .pbtn{background:#0b4f5c}
+.pbtn:disabled{background:#b9c4d2;cursor:not-allowed}
+.att{border:1px dashed #9db0c5;background:#fff;border-radius:6px;padding:.35em .8em;color:#1d3b66;text-align:left}
+.att.on{border-style:solid;border-color:#1b8f63;color:#1b8f63;background:#e8f6ef}
+.recu{background:#e8f6ef;border:1px solid #1b8f63;border-radius:8px;padding:.7em 1em;margin-top:.6em;animation:pop .6s}
+.note2{margin-top:.6em;color:#6b7c90;font-size:.92em}
+@media (max-width:820px){.mxw{overflow:auto;justify-content:flex-start;align-items:flex-start}.mxi{width:980px}.pbody{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+.obj[data-s="3"]{--ry:-14deg}.obj[data-s="3"]{opacity:.1}
+.obj[data-s="4"]{--ry:-8deg;opacity:.1}
+.ideap{align-self:center;padding:.25em .9em;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:999px;margin-bottom:.5em;font-size:.9em}
+.tree{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;align-items:start;font-size:.82em}
+.arr{position:relative;height:3em;width:100%}.arr svg{width:100%;height:100%;display:block}
+.arr path{fill:none;stroke:var(--gold);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.8}
+.ah{position:absolute;bottom:-.25em;transform:translateX(-50%);color:var(--gold);font-style:normal;font-size:.9em;line-height:1}
+.ln3{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:.5em .7em;display:flex;flex-direction:column;gap:.3em;backdrop-filter:blur(10px)}
+.ln3 h3{font-size:1.15em}
+.cap{color:var(--mut);font-size:.75em;text-transform:uppercase;letter-spacing:.08em;margin-top:.2em}
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:.25em}
+.chain i{font-style:normal;color:var(--mut)}.ou{color:var(--mut);font-weight:500;margin-right:.2em}
+.nd3{padding:.2em .5em;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);opacity:.3;transition:.5s;border-left:2px solid var(--teal)}
+.nd3.on{opacity:1}
+.nd3.lk{cursor:pointer}.nd3.lk:hover,.nd3.lk:focus-visible{border-color:var(--gold);opacity:1;outline:0}.nd3 .go{color:var(--mut);font-size:.8em;margin-left:.35em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:2%;font-size:.88em}
+.rk{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:.6em .9em;backdrop-filter:blur(10px)}
+.rk small{color:var(--mut);display:block;margin:.2em 0 .4em}
+.rk ol{list-style:none;margin:0;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:.3em}
+.rk li{counter-increment:r;display:grid;grid-template-columns:2em 1fr;column-gap:.5em;opacity:.25;transition:.5s}
+.rk li:before{content:counter(r);grid-row:span 2;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--teal);display:grid;place-items:center}
+.rk li.on{opacity:1}.rk li span{color:var(--mut);font-size:.85em}
+.kcmp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:.6em .9em .5em;backdrop-filter:blur(10px);--h:6.2em}
+.kq{font-size:.8em;color:var(--mut);margin:.1em 0 .4em}
+.kk{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;margin-bottom:.4em}
+.kc{border-radius:.9em;padding:.4em .8em;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;justify-content:space-between;align-items:center;gap:.6em;box-shadow:0 .4em 1em rgba(0,0,0,.28);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.kc .ki{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;border:1.5px solid rgba(255,255,255,.75);border-radius:.55em;font-size:.95em;margin-right:.5em}.kc>div:first-child{display:flex;align-items:center}
+.kc small{display:block;opacity:.92;font-size:.78em;line-height:1.25}.kc b{display:block;font-size:1.05em;line-height:1.2}
+.kc .pill{background:#fff;color:#14302e;border-radius:.6em;padding:.25em .65em;font-weight:700;font-size:1.3em;white-space:nowrap;text-shadow:none}.kc .pill i{font-style:normal;margin-left:.25em}.pill.up i{color:#12a35f}.pill.dn i{color:#d23b3b}
+.kl{display:flex;flex-wrap:wrap;gap:.3em 1.3em;font-size:.82em;margin-bottom:.2em}.kl span:before{content:"";display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.4em;vertical-align:-.1em;background:var(--c)}.kl .kd:before{border-radius:50%;background:#fff;opacity:.85}
+.kch{display:grid;grid-template-columns:2.4em repeat(6,1fr) 1.3fr}
+.kax{position:relative}.kax .ay{position:absolute;right:.5em;transform:translateY(-50%);font-size:.75em;color:var(--mut);white-space:nowrap}
+.klo{height:2.2em;position:relative}.kst{position:absolute;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(255,255,255,.55);height:calc((100% - .9em)*var(--v,0)/100);transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.kst span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);display:flex;gap:.15em}.kst u{width:.8em;height:.8em;border-radius:50%;display:block;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.kcols{display:flex;align-items:flex-end;justify-content:center;gap:.25em;height:var(--h);padding:0 .5em;border-bottom:1px solid rgba(255,255,255,.35);background:repeating-linear-gradient(to right,rgba(255,255,255,.3) 0 5px,transparent 5px 10px) 0 1.3em/100% 1px no-repeat,repeating-linear-gradient(to right,rgba(255,255,255,.3) 0 5px,transparent 5px 10px) 0 calc(1.3em + (var(--h) - 1.3em)/2)/100% 1px no-repeat}
+.kcol{flex:1;max-width:2.8em;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.kcol em{font-style:normal;font-size:.8em;color:var(--mut);line-height:1.3em;height:1.3em}
+.kcol i{display:block;width:100%;background:var(--c);border-radius:.3em .3em 0 0;height:calc((100% - 1.3em)*var(--v,0)/100);transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.kg b{display:block;text-align:center;font-weight:500;font-size:.8em;margin-top:.35em;line-height:1.2}.kg.tot{border-left:2px solid var(--gold)}.kg.tot .kcol em{color:var(--ink);font-weight:600}
+.kn{font-size:.72em;color:var(--mut);margin-top:.4em}
+@media (max-width:820px){.kch{grid-template-columns:repeat(4,1fr)}.kax{display:none}.kk{grid-template-columns:1fr}}
+.verdict{margin-top:.6em;background:rgba(0,0,0,.25);border-left:2px solid var(--teal);padding:.7em 1em;opacity:.25;transition:.6s;font-size:.9em}
+.verdict.on{opacity:1}.verdict h4{margin:0 0 .3em;font:500 1.1em Jost,sans-serif}
+.verdict ul{margin:0;padding-left:1.1em}.verdict p{margin:.4em 0 0;color:var(--mut)}
+@media (max-width:820px){.arr{display:none}.tree{grid-template-columns:1fr;max-width:100%}.vs{grid-template-columns:1fr}}
+.obj[data-s="12"]{--ry:10deg}
+.pk{color:inherit;font:inherit;cursor:pointer}
+.pex{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin-top:.6em;font-size:.78em;flex:none}
+.pex div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-left:2px solid var(--teal);padding:.45em .7em;color:var(--mut);backdrop-filter:blur(10px)}
+.pex b{display:block;color:var(--ink)}
+.choose{margin-top:.9em;font-size:.85em}.choose .cl{margin:0 0 .45em}
+.ex3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+.ex3 div{color:var(--mut);padding:.55em .8em;border-left:2px solid var(--teal);background:rgba(0,0,0,.25)}
+.ex3 b{display:block;color:var(--ink);margin-bottom:.15em}
+.ab aside a{cursor:pointer}.ab aside a:hover{background:rgba(255,255,255,.08)}
+.v3{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;font-size:.82em}.v3 h5{margin:.5em 0 .1em;font:500 1em Jost,sans-serif}.v3 ul{margin:0 0 .3em;padding-left:1.1em;color:var(--mut)}.v3 li{margin-bottom:.2em}
+.rk2{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:.6em .9em;backdrop-filter:blur(10px)}
+.vl{display:flex;flex-direction:column;gap:.4em;font-size:.9em}.vo{display:grid;grid-template-columns:2em 1fr;gap:.6em;padding:.5em .8em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-left:2px solid var(--teal)}
+.vo b{width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--teal);display:grid;place-items:center}.vo.top{background:rgba(63,191,155,.12)}.vo span{color:var(--mut)}.vo strong{color:var(--ink);font-weight:500}
+@media (max-width:820px){.v3{grid-template-columns:1fr}}
+@media (max-width:820px){.pex,.ex3{grid-template-columns:1fr}}.pk:hover{border-color:var(--gold)}
+.rbr{display:flex;flex-direction:column;gap:.25em;border-left:1px solid var(--gold);border-right:1px solid var(--gold);padding:.25em .5em;margin:0 .3em}
+.rbr .rw{display:flex;align-items:center;gap:.2em}.rbr .rw>i{font-style:normal;color:var(--mut)}
+.rbr .no{color:var(--gold2);font-size:.8em;margin-right:.2em}
+.road .rbr button{min-width:0;padding:.15em .5em;font-size:.78em;white-space:nowrap}
+.road .rbr b{display:inline;font-size:1em;margin-right:.25em}
+.recv{border-top:0;padding-top:0}.recv .vh{display:none}.recv svg.goal{display:block;width:100%;height:52cqh;overflow:visible}.goal .gn{fill:#061b19;font:700 14px Jost,sans-serif}.goal .gt{fill:var(--ink);font:600 17px Jost,sans-serif}.goal .gs{fill:var(--mut);font:400 13.5px Jost,sans-serif}
+@media (max-width:820px){.recv svg.goal{height:auto}}
+.gp.otd .gh{background:#2a1fb8;border-bottom-color:#e0a100}.gp.otd .pbtn{background:#2a1fb8}.gp.otd .pbtn:disabled{background:#b9c4d2}.gp.otd .stp button.on,.gp.otd .pform h4,.gp.otd .pas h4{color:#2a1fb8}.gp.otd .att.on{border-style:solid;border-color:#1b8f63;color:#1b8f63;background:#eefaf4}.gp.otd .gh span:not(.sim){font-size:.8em;opacity:.85}.gp.otd .cd span b{color:#1d2a3a}
+.cpth{display:flex;gap:.4em;flex-wrap:wrap;align-items:center;margin:0 0 .5em;font-size:.82em;color:#6b5430}.cpth button{background:#fff;color:#4a3519;border:2px solid var(--c,#8a6a1f);border-radius:999px;padding:.25em .9em}.cpth button.on{background:var(--c,#8a6a1f);color:#fff}
+.cty{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:1em;flex:1;min-height:0}
+.cmap{display:flex;flex-direction:column;min-height:0;background:linear-gradient(#fbf1d6,#ecd49b);color:#4a3519;border:1px solid rgba(217,184,114,.4);border-radius:16px;padding:.6em .8em .7em;box-shadow:0 1em 3em rgba(0,0,0,.35)}
+.chint{display:flex;justify-content:space-between;align-items:center;gap:.6em;flex-wrap:nowrap;color:#6b5430;font-size:.8em;line-height:1.25;margin:0 0 .5em}.chint span{flex:1;min-width:0}.chint .cbtn{white-space:nowrap;flex:none}
+.cwrap{position:relative;flex:1;min-height:220px;overflow:hidden;border-radius:12px;background:linear-gradient(#cde7f4,#f7ecd2 52%,#ecd7a3)}
+.ccl i{position:absolute;height:2.2em;border-radius:99px;background:#fff;filter:blur(7px);opacity:.92;animation:drift 40s ease-in-out infinite alternate}
+.ccl i:nth-child(1){left:6%;top:7%;width:9em}.ccl i:nth-child(2){left:52%;top:14%;width:12em;animation-duration:60s}.ccl i:nth-child(3){left:30%;top:3%;width:6em;animation-duration:50s}
+#csvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#csvg:active{cursor:grabbing}#csvg:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+#csvg .bd{cursor:pointer}
+#csvg .bt{font:600 15px Jost,sans-serif;fill:#fff;text-anchor:middle}
+#csvg .ch{font:500 17px Jost,sans-serif;fill:#fff}
+.cbt{position:absolute;bottom:.6em;right:.6em}
+.cbtn{background:#1e2533;color:#fff;border:1px solid transparent;border-radius:999px;padding:.45em 1em;box-shadow:0 .2em .8em rgba(0,0,0,.25)}
+.cbtn:hover{border-color:var(--gold)}
+.czm{position:absolute;left:.6em;bottom:.6em;display:flex;gap:.3em}
+.czm button{width:2.1em;height:2.1em;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,248,230,.94);color:#4a3519}
+.cstp{display:flex;gap:.35em;flex-wrap:wrap;justify-content:center;padding:.55em 0 .2em}
+.cst{width:1.9em;height:1.9em;border-radius:50%;border:2px solid var(--c);background:#fff;color:#1c2b27;font-weight:500;padding:0}
+.cst.on{background:var(--c);transform:scale(1.15)}.cst.dn{background:#2f9e6f;border-color:#2f9e6f;color:#fff}
+.cfoot{display:flex;gap:.8em;align-items:center;flex-wrap:wrap;font-size:.88em;color:#5a4424}
+.cfoot button{background:none;border:0;color:#5a4424;text-decoration:underline;padding:0}
+#cprog{margin-left:auto;font-weight:500}
+.cleg{display:flex;gap:.8em;flex-wrap:wrap;font-size:.72em;color:#6b5430;margin-top:.25em}
+.cleg i{display:inline-block;width:1.1em;height:.35em;border-radius:2px;margin-right:.4em;vertical-align:middle}
+.cpan{background:#fbf7ee;color:#1c2b27;border:1px solid rgba(217,184,114,.45);border-radius:16px;overflow:auto;box-shadow:0 1em 3em rgba(0,0,0,.35)}
+.cpi{position:relative;height:7.4em;display:grid;place-items:center;background:linear-gradient(#fbf1d6,#ecd49b)}
+.cpi svg{height:82%}
+.ctag{position:absolute;bottom:.55em;left:50%;transform:translateX(-50%);font-size:.68em;letter-spacing:.22em;background:rgba(0,0,0,.38);color:#fff;padding:.2em .9em;border-radius:99px}
+.cpb{padding:.8em 1em 1em}
+.cln{display:inline-block;font-size:.75em;background:color-mix(in srgb,var(--c) 38%,#fff);padding:.15em .8em;border-radius:99px}
+.cpb h3{font:600 1.75em "Cormorant Garamond",serif;margin:.3em 0 .1em;color:#1c2b27}
+.cpb small{color:#5a6e68}
+.cbar{height:.4em;border-radius:9px;background:#e4ddcc;margin:.5em 0 .9em;overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--c);transition:width .5s}
+.cpb h4{font:600 .8em Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4d6a64;margin:0 0 .3em}
+.cg{display:flex;justify-content:space-between;gap:.6em;width:100%;text-align:left;padding:.6em .8em;border:0;border-left:3px solid var(--c);border-radius:6px;background:#fff;margin:.3em 0;color:#1c2b27;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.cg em{font-style:normal;color:#8a6a1f;white-space:nowrap;font-size:.85em}.cg.ok em{color:#1b8f63}
+.ca{padding:.2em .8em .5em;color:#41544f;font-size:.95em}
+.cpb .cbtn{width:100%;margin-top:.8em}
+@media(max-width:760px){.cty{grid-template-columns:1fr}.cwrap{min-height:300px}}
+.lexfab{position:absolute;right:16px;bottom:62px;z-index:30;background:var(--gold);color:#04100f;border:0;border-radius:999px;padding:.7em 1.2em;font:500 14px Jost,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.lexp{position:absolute;right:16px;bottom:110px;z-index:31;width:min(380px,calc(100% - 32px));height:min(540px,calc(100% - 150px));display:flex;flex-direction:column;background:rgba(4,16,15,.96);border:1px solid rgba(217,184,114,.45);border-radius:14px;font:14px/1.45 Jost,sans-serif;overflow:hidden}
+.lexp[hidden]{display:none}
+.lexp header{display:flex;flex-wrap:wrap;align-items:center;gap:.1em .6em;padding:.7em 1em;border-bottom:1px solid rgba(255,255,255,.1)}
+.lexp header b{font:600 1.35em "Cormorant Garamond",serif;color:var(--gold2)}
+.lexp header small{flex:1;color:var(--mut)}
+.lexp header button{background:none;border:0;font-size:16px}
+.lexm{flex:1;overflow:auto;padding:.8em;display:flex;flex-direction:column;gap:.5em}
+.lm{max-width:92%;padding:.55em .8em;border-radius:12px;background:rgba(255,255,255,.08)}
+.lm.u{align-self:flex-end;background:var(--gold);color:#04100f}
+.lm ol{margin:.4em 0 .2em;padding-left:1.2em}
+.lm small{color:var(--mut)}
+.lexc{display:flex;flex-wrap:wrap;gap:.4em;padding:.4em .8em}
+.lexc button{border:1px solid var(--gold);background:none;border-radius:999px;padding:.35em .9em;font-size:13px}
+.lexc button:hover{background:rgba(217,184,114,.18)}
+.lexr{display:flex;gap:.4em;padding:.6em .8em;border-top:1px solid rgba(255,255,255,.1)}
+.lexr input{flex:1;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:var(--ink);padding:.5em .7em;font:inherit}
+.lexr button{background:var(--gold);color:#04100f;border:0;border-radius:8px;padding:.5em 1em}
+
+.mus{position:absolute;right:5%;bottom:84px;z-index:6;display:flex;align-items:center;gap:.7em;background:rgba(4,16,15,.78);border:1px solid rgba(217,184,114,.45);border-radius:999px;padding:.45em 1.1em .45em .5em;backdrop-filter:blur(8px);font-size:13px}
+.mus button{width:2.6em;height:2.6em;border-radius:50%;border:0;background:var(--gold);color:#04100f;font-size:1em;cursor:pointer}
+#musinfo{cursor:pointer}
+.mus b{display:block;color:var(--gold2);font:600 1.15em "Cormorant Garamond",Georgia,serif;line-height:1.1}
+.mus small{color:var(--mut)}
+.mus .eq{display:flex;gap:2px;align-items:flex-end;height:1.4em}
+.mus .eq i{width:3px;height:30%;background:var(--gold);border-radius:2px}
+.mus.on .eq i{animation:eqb .9s ease-in-out infinite alternate}
+.mus.on .eq i:nth-child(2){animation-delay:.2s}.mus.on .eq i:nth-child(3){animation-delay:.4s}.mus.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eqb{to{height:100%}}
+@media(max-width:760px){.mus{right:50%;transform:translateX(50%);bottom:76px;white-space:nowrap}}
+
+.dk{position:absolute;pointer-events:none;display:block}
+#dkb{inset:0;width:100%;height:100%}.dl text{font:italic 500 13px Jost,sans-serif;fill:#6b5430;opacity:.8}
+#dkf{left:0;right:0;bottom:0;width:100%;height:19%}.nlb{font:italic 500 14px Jost,sans-serif;fill:#fff;text-anchor:middle;opacity:.85}
+.sl{animation:nlsl 60s linear infinite}.s1{animation-duration:70s;animation-delay:-20s}.s2{animation-duration:52s;animation-delay:-38s}.s3{animation-duration:84s;animation-delay:-60s}
+.bb{animation:nlbb 3.4s ease-in-out infinite alternate}
+@keyframes nlsl{from{transform:translateX(-120px)}to{transform:translateX(1120px)}}
+@keyframes nlbb{from{transform:translateY(-2px) rotate(-1.5deg)}to{transform:translateY(2px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.sl,.bb{animation:none}.sl{transform:translateX(300px)}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="brand"><i>★</i>Startup Tunisie : de l’idée à l’action</div><div id="ttl"></div></div>
+<div class="stage" id="stage">
+<div class="clouds"><i></i><i></i><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="obj" id="obj" data-s="0"><div class="rig">
+<div class="sh"></div>
+<div class="lap">
+<i class="bs"></i><i class="bl"></i><i class="br"></i><i class="bf"></i>
+<div class="sc"><div class="scr"><div class="sl">◈<u></u><u></u><u></u><u></u></div><div class="sm"><div class="sk"><b>37 %</b><b>−31 %</b><b>128</b></div><svg viewBox="0 0 120 46" preserveAspectRatio="none"><path class="ln2" d="M2 34 C14 30,20 12,34 16 S54 38,68 26 S94 8,106 14 S116 22,118 18"/></svg><div class="sbar"><u style="--w:82%"></u><u style="--w:56%"></u><u style="--w:68%"></u></div></div></div></div>
+</div>
+<div class="ph"><div class="pi"><small>AgriSense</small><div class="gg"></div><span class="pw2">Sud : irriguer</span><span class="bt2">Planifier</span></div></div>
+<div class="fc c1">💧 Eau économisée<b>−31 %</b></div>
+<div class="fc c2">🏢 Société immatriculée<b>RNE ✓ · CNSS ✓</b></div>
+<div class="fc c3">🏅 Label Startup<b>Accordé ✓</b></div>
+<div class="fc c4">🛡️ Brevet INNORPI<b>20 ans de protection</b></div>
+<div class="fc c5">💶 Avantages<b>IS exonéré · Compte devises</b></div>
+<div class="sw"><div class="seal" id="seal">✦</div></div>
+</div></div>
+<nav class="nav" id="nav"></nav><div class="vig"></div>
+
+<section class="scene on" data-t="Introduction" data-n="Intro">
+<div class="hero">
+<div>
+<h1 class="rv" style="--i:0">De l’idée<br><em>jusqu’à l’action</em></h1>
+<p class="lead rv" style="--i:1">Suivez Mokhtar, ingénieur à Tunis, étape par étape : après son idée, trois actions s’offrent à lui — créer la société et obtenir le label Startup, déposer un brevet, ou protéger son œuvre par le droit d’auteur.</p>
+<p class="quote rv" style="--i:2">« Et si l’irrigation devenait intelligente grâce à l’IA ? » <small style="font:400 .6em Jost,sans-serif;color:var(--mut);display:block;margin-top:.4em">Mokhtar, fondateur d’AgriSense</small></p>
+</div>
+<div></div>
+</div>
+<div class="road rv" style="--i:4" id="road"></div>
+</section>
+
+<section class="scene" data-t="Carte mentale" data-n="Carte">
+<div class="mxw"><div class="mxi" id="mx"><div class="mxc"><svg id="mxs" viewBox="0 0 1456 819"></svg><div id="mxh"></div><div class="mxt">● Carte interactive · cliquez sur une branche</div></div></div></div>
+</section>
+
+<section class="scene" data-t="Le produit" data-n="Idée">
+<h2 class="rv">Une idée devient <em>une richesse</em></h2>
+<p class="lead rv" style="--i:1;max-width:100ch">Avant la société, il y a un produit. AgriSense aide les agriculteurs tunisiens à économiser l’eau : des capteurs connectés mesurent l’humidité du sol et une IA prédit les besoins en eau, sans équivalent local. Voici l’interface que Mokhtar présentera au comité de labellisation.</p>
+<div class="app-w rv" style="--i:2" id="dash">
+<div class="tb"><i></i><i></i><i></i><span>app.agrisense.tn/tableau-de-bord</span></div>
+<div class="ab">
+<aside><div class="lg">◈ AgriSense</div><a class="on">▦ Tableau de bord</a><a>🌱 Parcelles</a><a>📡 Capteurs</a><a>💧 Irrigation</a><a>🌦️ Météo</a><a>🔔 Alertes <b>3</b></a><a>📄 Rapports</a></aside>
+<main id="mdash">
+<div class="hd"><span><b>Domaine Les Oliviers</b><br><small>Cap Bon · 4 parcelles · 12,5 ha</small></span><span class="live">Données en temps réel</span></div>
+<div class="kp">
+<div><small>Humidité moyenne du sol</small><b data-n="37" data-s=" %">0</b></div>
+<div><small>Eau économisée ce mois</small><b data-n="31" data-s=" %">0</b></div>
+<div><small>Capteurs actifs</small><b data-n="128" data-s=" / 131">0</b></div>
+<div><small>Prochaine irrigation</small><b id="nx" style="font-size:1.2em">En attente</b></div>
+</div>
+<div class="mid">
+<div class="card"><h4>Humidité du sol, 7 derniers jours</h4>
+<svg viewBox="0 0 400 130" width="100%" height="88%" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a5b" stop-opacity=".35"/><stop offset="1" stop-color="#1f8a5b" stop-opacity="0"/></linearGradient></defs>
+<line x1="0" y1="95" x2="400" y2="95" stroke="#e5655a" stroke-dasharray="5 5"/><text x="4" y="90" font-size="9" fill="#e5655a">seuil d’irrigation 30 %</text>
+<path d="M10 80 C50 70,70 35,110 45 S170 100,210 65 S280 28,320 42 S370 66,392 52 L392 130 L10 130Z" fill="url(#gr)"/>
+<path class="ln" d="M10 80 C50 70,70 35,110 45 S170 100,210 65 S280 28,320 42 S370 66,392 52"/></svg></div>
+<div class="card"><h4>Parcelles</h4>
+<div class="tr"><span>Nord · Oliviers</span><b>38 %</b><span class="pg">Optimal</span></div>
+<div class="tr"><span>Sud · Tomates</span><b>24 %</b><span class="pw">Irriguer</span></div>
+<div class="tr"><span>Est · Blé</span><b>51 %</b><span class="pg">Optimal</span></div>
+<div class="tr"><span>Ouest · Agrumes</span><b>33 %</b><span class="ps">Surveillance</span></div></div>
+</div>
+<div class="ia"><span>🤖</span><span><b>Recommandation IA</b><br>Irriguer la parcelle Sud demain à 06:30 pendant 18 min : aucune pluie prévue d’ici 48 h, environ 140 L économisés.</span><button id="plan">Planifier</button></div>
+</main><main id="vw" style="display:none"></main></div></div>
+<div class="pex rv" style="--i:3"><div><b>📡 1 · Mesurer</b>Des capteurs connectés suivent en continu l’humidité du sol de chaque parcelle.</div><div><b>🤖 2 · Analyser</b>L’IA croise les mesures, la météo et le type de culture pour prédire les besoins en eau.</div><div><b>💧 3 · Agir</b>Elle recommande quand et combien irriguer : 31 % d’eau économisée dans cet exemple.</div></div>
+</section>
+
+<section class="scene" data-t="Trois actions après l’idée" data-n="Actions">
+<h2 class="rv">Après l’idée, <em>trois actions</em></h2>
+<p class="lead rv" style="--i:1">Étape par étape, chaque action suit son propre chemin. L’INNORPI est toujours liée au brevet ; l’OTDAV, au droit d’auteur.</p>
+<div class="ideap rv" style="--i:2">💡 Naissance de l’idée</div>
+<div class="arr rv" style="--i:3"><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M150 0C150 22 50 16 50 40"/><path d="M150 0V40"/><path d="M150 0C150 22 250 16 250 40"/></svg><i class="ah" style="left:16.67%">▼</i><i class="ah" style="left:50%">▼</i><i class="ah" style="left:83.33%">▼</i></div>
+<div class="tree rv" style="--i:3" id="tree">
+<div class="ln3"><h3>① Action 1 · Le label Startup</h3>
+<div class="cap">Pas encore de société</div>
+<div class="chain"><span class="nd3">🏷️ Pré-label · 6 mois</span><i>→</i><span class="nd3">🏢 Création de l’entreprise</span><i>→</i><span class="nd3">🏅 Label Startup</span><i>→</i><span class="nd3">💰 Avantages</span></div>
+<div class="cap">Société déjà créée</div>
+<div class="chain"><span class="nd3">🏢 Entreprise</span><i>→</i><span class="nd3">🏅 Label Startup</span><i>→</i><span class="nd3">💰 Avantages</span></div>
+</div>
+<div class="ln3"><h3>② Action 2 · Le brevet</h3>
+<div class="cap">Brevet d’abord</div>
+<div class="chain"><span class="nd3">🛡️ Brevet</span><i>→</i><span class="nd3">🏛️ INNORPI</span><i>→</i><span class="nd3">🏢 Entreprise</span></div>
+<div class="cap">Entreprise d’abord</div>
+<div class="chain"><span class="nd3">🏢 Entreprise</span><i>→</i><span class="nd3">🛡️ Brevet</span><i>→</i><span class="nd3">🏛️ INNORPI</span></div>
+</div>
+<div class="ln3"><h3>③ Action 3 · Droit d’auteur</h3>
+<div class="cap">Protéger l’œuvre</div>
+<div class="chain"><span class="nd3">© Droit d’auteur</span><i>→</i><span class="nd3">🎼 OTDAV</span></div>
+<div class="cap">Complète les autres actions</div>
+</div>
+</div>
+<div class="choose rv" style="--i:4"><p class="cl"><b>Mokhtar doit choisir entre le label, le brevet et le droit d’auteur.</b></p>
+<div class="ex3">
+<div><b>① Le label Startup</b>Pour l’obtenir, il faut une société : il la crée (ou demande d’abord un pré-label de 6 mois), puis profite des avantages du label : impôt, cotisations, bourse. C’est la voie la plus complète pour développer AgriSense.</div>
+<div><b>② Le brevet</b>Il protège d’abord son invention auprès de l’INNORPI, pour 20 ans, puis peut créer sa société. Adapté à un dispositif matériel comme le capteur, pas à un logiciel seul.</div>
+<div><b>③ Le droit d’auteur</b>Il protège son œuvre (documentation, interface, contenus) avec l’OTDAV. C’est simple et rapide, mais cela ne protège ni l’idée ni le procédé technique.</div>
+</div></div>
+
+
+</section>
+
+<section class="scene" data-t="Label, brevet ou les deux ?" data-n="Classement">
+<h2 class="rv">Label seul, brevet seul <em>ou les deux ?</em></h2>
+<p class="lead rv" style="--i:1">Comparaison en graphique : brevet seul, label seul ou les deux ensemble, puis le résultat pour l’application de Mokhtar.</p>
+<div class="tabs rv" style="--i:2" id="ctabs"><button class="tab on">Classement</button><button class="tab">Économie et désavantages</button><button class="tab">Verdict pour AgriSense</button></div>
+<div id="cp0"><div class="kcmp rv" style="--i:2" id="kcmp"></div>
+<div class="verdict rv" style="--i:3" id="verd"></div></div>
+<div id="cp1" style="display:none"></div>
+<div id="cp2" style="display:none"></div>
+</section>
+
+<section class="scene" data-t="Création de l’entreprise" data-n="Société">
+<h2 class="rv">Créer la société, <em>étape par étape</em></h2>
+<p class="lead rv" style="--i:1">Chaque étape produit un document officiel. Cliquez sur une étape pour l’ouvrir.</p>
+<div class="cols">
+<div class="list" id="steps"></div>
+<div class="doc" id="doc"></div>
+</div>
+<div class="note">Les étapes 1 à 5 relèvent du droit commun des sociétés. Le Startup Act (art. 2) exige une société commerciale constituée conformément à la législation en vigueur.</div>
+</section>
+
+<section class="scene" data-t="Labellisation Startup" data-n="Label">
+<h2 class="rv">Le label Startup, <em>suis-je éligible ?</em></h2>
+<p class="lead rv" style="--i:1">Cliquez sur un critère pour le valider. Le dossier se dépose sur le portail avec l’extrait du registre de commerce, les statuts, l’attestation CNSS et les états financiers.</p>
+<div class="cols">
+<div class="list" id="crit"></div>
+<div class="side">
+<div class="gauge"><b id="gtxt"></b><div class="bar"><i id="gbar"></i></div></div>
+<div class="flow" id="flow"></div>
+<div class="chips rv" style="--i:5;margin:.8em 0"><span class="chip">⏳ Réponse sous 30 jours · silence après 60 jours = avis favorable</span><span class="chip">🚀 Levée de fonds auprès d’un investisseur conventionné : label sous 3 jours</span><span class="chip">📈 3 ans : 10 salariés et 300 000 DT · 5 ans : 30 salariés et 1 M DT</span><span class="chip">🗓️ États financiers avant le 31 mars · changement notifié sous 1 mois</span><span class="chip">⚠️ Retrait : avertissement (1 mois), questionnaire (15 jours), avis du comité, décision du ministre</span></div>
+<div class="cert" id="cert"><b>🏅</b><span>Label Startup accordé : AgriSense rejoint le réseau des startups labellisées.</span></div>
+</div>
+</div>
+<div class="note">Sources : loi n° 2018-20, décret n° 2018-840 et startup.gov.tn. La loi compte 5 conditions : la taille regroupe trois plafonds (effectif, bilan, chiffre d’affaires). Dépôt en ligne pendant la session ouverte du 1er au 8 de chaque mois, frais de 100 TND, une demande tous les 6 mois ; au moins 5 avis favorables du comité sont requis. Réponse sous 30 jours ; l’absence de réponse après 60 jours vaut avis favorable. Une société qui lève des fonds auprès d’un investisseur conventionné est réputée remplir les conditions d’innovation et de croissance : label sous 3 jours. Objectifs après l’octroi : 10 salariés et 300 000 DT au bout de 3 ans, 30 salariés et 1 million de DT au bout de 5 ans.</div>
+</section>
+
+<section class="scene" data-t="Interface : demande de label Startup" data-n="Portail">
+<h2 class="rv">Créer sa startup <em>sur le portail officiel</em></h2>
+<p class="lead rv" style="--i:1">Simulation de la demande de label (loi n° 2018-20, décret n° 2018-840). Modifiez les valeurs : l’éligibilité se recalcule en direct.</p>
+<div class="app-w gp rv" style="--i:2" id="pt"><div class="tb"><i></i><i></i><i></i><span>startup.gov.tn/espace-societe/demande-de-label</span></div>
+<div class="gh"><b>République Tunisienne</b><span>Portail électronique des Startups</span><span class="sim">Simulation pédagogique</span></div>
+<div class="stp" id="pst"></div><div class="pbody"><div class="pform" id="pf"></div><aside class="pas" id="pa"></aside></div></div>
+</section>
+
+<section class="scene" data-t="Avantages : label seul et brevet seul" data-n="Avantages">
+<h2 class="rv">Des avantages qui <em>changent la trajectoire</em></h2>
+<p class="lead rv" style="--i:1">Choisissez ce que l’on obtient avec le label seul, ou avec le brevet seul. Les avantages du label sont fiscaux, sociaux et douaniers, accordés sous conditions pendant sa durée.</p>
+<div class="tabs rv" style="--i:2" id="mode"><button class="tab on">🏅 Label seul</button><button class="tab">🛡️ Brevet seul</button></div>
+<div class="tabs" id="tabs"></div>
+<div class="ben" id="ben"></div>
+<div class="note" id="bnote">Les incitations évoluent : confirmez durées et conditions auprès de Startup Tunisia.</div>
+</section>
+
+<section class="scene" data-t="Protection de l’innovation" data-n="Brevet">
+<h2 class="rv">Protéger l’innovation, <em>un droit exclusif</em></h2>
+<p class="lead rv" style="--i:1">Loi n° 2000-84 : une invention doit être nouvelle, inventive et d’application industrielle. Le dépôt se fait auprès de l’INNORPI.</p>
+<div class="pipe rv" style="--i:2" id="pipe"><div class="fill" id="pfill"></div></div>
+<div class="pdet" id="pdet"></div>
+<div class="chips rv" style="--i:3"><span class="chip">⚠️ Les méthodes en matière de logiciels ne sont pas des inventions (art. 2)</span><span class="chip">🔧 Un dispositif matériel nouveau et inventif peut être breveté</span><span class="chip">💶 Dépôt et 1re annuité : 167,600 TND TTC</span><span class="chip">🏅 Startup labellisée : dépôt et frais pris en charge après évaluation</span><span class="chip">⏱️ Exploitation sous 4 ans du dépôt ou 3 ans de la délivrance</span><span class="chip">📅 Annuités à payer chaque année, 6 mois de grâce, sinon déchéance</span><span class="chip">🔒 Brevet délivré sans garantie de l’État (art. 35)</span></div>
+</section>
+
+<section class="scene" data-t="Interface : dépôt de brevet" data-n="Dépôt">
+<h2 class="rv">Déposer un brevet <em>auprès de l’INNORPI</em></h2>
+<p class="lead rv" style="--i:1">Simulation fondée sur la loi n° 2000-84 (art. 2 à 6, 20 à 23, 52). Les montants viennent du barème INNORPI fourni.</p>
+<div class="app-w gp pat rv" style="--i:2" id="qt"><div class="tb"><i></i><i></i><i></i><span>innorpi.tn/propriete-industrielle/depot-de-brevet</span></div>
+<div class="gh"><b>INNORPI</b><span>Département de la propriété industrielle</span><span class="sim">Simulation pédagogique</span></div>
+<div class="stp" id="qst"></div><div class="pbody"><div class="pform" id="qf"></div><aside class="pas" id="qa"></aside></div></div>
+</section>
+
+<section class="scene" data-t="Livrables" data-n="Livrables">
+<h2 class="rv">Le résultat : <em>label et brevet ensemble</em></h2>
+<p class="lead rv" style="--i:1">Ce que Mokhtar a obtenu lorsqu’il a enfin choisi les deux : le label Startup et le brevet.</p>
+<div class="dl" id="dl" style="display:none"></div>
+<div class="recv"><div class="vh rv" style="--i:6"><div class="vt">🚀 Ce que Mokhtar a obtenu</div><button class="btn" id="again" style="background:var(--gold);color:#3a2b00">↺ Rejouer</button></div><svg class="goal" viewBox="0 0 900 264" role="img" aria-label="Ce que Mokhtar a obtenu : cinq résultats autour d’une cible">
+<g class="rv" style="--i:6"><circle cx="130" cy="132" r="112" fill="rgba(217,184,114,.16)" stroke="#d9b872" stroke-width="2"/><circle cx="130" cy="132" r="88" fill="rgba(63,191,155,.22)" stroke="#3fbf9b" stroke-width="2"/><circle cx="130" cy="132" r="64" fill="rgba(217,184,114,.34)" stroke="#d9b872" stroke-width="2"/><circle cx="130" cy="132" r="40" fill="rgba(63,191,155,.5)" stroke="#3fbf9b" stroke-width="2"/><circle cx="130" cy="132" r="16" fill="#d9b872"/>
+<line x1="26" y1="40" x2="118" y2="119" stroke="#f3e3b8" stroke-width="6" stroke-linecap="round"/><polygon points="5.6,38 21.2,19.8 31.8,28.9 16.2,47.1" fill="#d9b872"/><polygon points="22,49.6 35,34.4 45.6,43.5 32.6,58.7" fill="#d9b872"/><polygon points="128,128 109.2,122.2 119.6,110.1" fill="#f3e3b8"/></g>
+<path d="M347 8A250 250 0 0 1 347 256" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+<g class="rv" style="--i:7"><circle cx="357" cy="28" r="19" fill="#d9b872" stroke="#eef3ef" stroke-width="3"/><text x="357" y="33" text-anchor="middle" class="gn">01</text><text x="412" y="25" class="gt">Une société immatriculée</text><text x="412" y="44" class="gs">registre de commerce, identifiant fiscal, CNSS</text></g>
+<g class="rv" style="--i:8"><circle cx="374.5" cy="80" r="19" fill="#3fbf9b" stroke="#eef3ef" stroke-width="3"/><text x="374.5" y="85" text-anchor="middle" class="gn">02</text><text x="412" y="77" class="gt">Le label Startup</text><text x="412" y="96" class="gs">décision d’octroi du ministre</text></g>
+<g class="rv" style="--i:9"><circle cx="380" cy="132" r="19" fill="#d9b872" stroke="#eef3ef" stroke-width="3"/><text x="380" y="137" text-anchor="middle" class="gn">03</text><text x="412" y="129" class="gt">Des avantages activés</text><text x="412" y="148" class="gs">IS exonéré, cotisations prises en charge, bourse, compte en devises</text></g>
+<g class="rv" style="--i:10"><circle cx="374.5" cy="184" r="19" fill="#3fbf9b" stroke="#eef3ef" stroke-width="3"/><text x="374.5" y="189" text-anchor="middle" class="gn">04</text><text x="412" y="181" class="gt">Un brevet sur le capteur</text><text x="412" y="200" class="gs">récépissé INNORPI, publication, protégé 20 ans</text></g>
+<g class="rv" style="--i:11"><circle cx="357" cy="236" r="19" fill="#d9b872" stroke="#eef3ef" stroke-width="3"/><text x="357" y="241" text-anchor="middle" class="gn">05</text><text x="412" y="233" class="gt">Des frais de brevet pris en charge</text><text x="412" y="252" class="gs">par l’État, dans la limite des ressources disponibles</text></g>
+</svg></div>
+</section>
+
+<section class="scene" data-t="Droit d’auteur · OTDAV" data-n="Droit d’auteur">
+<h2 class="rv">Protéger l’œuvre par le <em>droit d’auteur</em></h2>
+<p class="lead rv" style="--i:1">Troisième action : l’idée devient une œuvre protégée, liée à l’OTDAV. Informations tirées du site otdav.app.</p>
+<div class="tabs rv" style="--i:2" id="otabs"></div>
+<div id="op0"><div class="ben">
+<div class="bc" style="--k:0"><b class="ic">✍️</b><h3>Une œuvre originale</h3><p>Documentation, interface, contenus, logiciels et autres œuvres numériques : c’est l’originalité qui compte, pas la nouveauté technique.</p></div>
+<div class="bc" style="--k:1"><b class="ic">🛡️</b><h3>Protection dès la création</h3><p>Le droit naît de la création de l’œuvre elle-même (loi n° 94-36) : aucun enregistrement ni dépôt n’est nécessaire, d’après l’OTDAV.</p></div>
+<div class="bc" style="--k:2"><b class="ic">🎼</b><h3>Dépôt à l’OTDAV</h3><p>Facultatif, mais utile : le dépôt date la création et fait foi à l’égard des tiers jusqu’à preuve du contraire.</p></div>
+</div></div>
+<div id="op1" style="display:none"></div>
+<div id="op2" style="display:none"></div>
+<div id="op3" style="display:none"></div>
+<div class="chips rv" style="--i:4"><span class="chip">Il protège l’œuvre, pas l’idée ni le procédé technique</span></div>
+</section>
+
+<section class="scene" data-t="Loi Land · résumé du parcours" data-n="Loi Land">
+<h2 class="rv">Loi Land : le résumé <em>comme sur la carte</em></h2>
+<div class="cty rv" style="--i:2" id="cty"></div>
+<div class="mus" id="mus" role="group" aria-label="Ambiance musicale"><button id="musf" aria-label="Choisir ma musique" title="Choisir ma musique">📂</button><div id="musinfo" title="Pause / reprise"><b>Arabian Nights</b><small id="musn">Choisir ma musique</small></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><input type="file" id="musi" accept="audio/*" hidden></div>
+</section>
+
+<div class="prog" id="prog"></div>
+</div>
+<div class="ctl">
+<button id="prev" aria-label="Scène précédente">◀</button>
+<button id="play">▶ Lecture auto</button>
+<button id="next" aria-label="Scène suivante">▶</button>
+<div class="dots" id="dots"></div>
+</div>
+<button class="lexfab" id="lexfab" aria-expanded="false" aria-controls="lexp">💬 Maître Lex</button>
+<section class="lexp" id="lexp" hidden aria-label="Assistant Maître Lex">
+<header><b>Maître Lex</b><small>La meilleure solution pour vous</small><button id="lexx" aria-label="Fermer l’assistant">✕</button></header>
+<div class="lexm" id="lexm" aria-live="polite"></div>
+<div class="lexc" id="lexc"></div>
+<div class="lexr"><input id="lexi" placeholder="Posez votre question…" autocomplete="off" aria-label="Votre question"><button id="lexs">Envoyer</button></div>
+</section>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const scenes=$$('.scene'),N=scenes.length,DUR=20000;
+let cur=0,auto=false,T=[],A=null;
+const later=(f,ms)=>T.push(setTimeout(f,ms));
+
+/* Données */
+const STEPS=[
+["🏛️","Choisir la forme juridique","SUARL, SARL ou SAS","Formulaire : choix de la forme juridique","La SARL est la forme la plus courante (capital minimum 1 000 DT) ; la SAS offre une gouvernance plus souple, appréciée des investisseurs.",[["Forme","SAS"],["Associés","2 fondateurs"],["Capital (exemple)","10 000 TND"]]],
+["🔎","Réserver la dénomination","Registre national des entreprises","Certificat de réservation de dénomination","Le nom est vérifié puis réservé pour éviter tout doublon.",[["Dénomination","AgriSense SAS"],["Activité","Agritech / IoT"],["Statut","Disponible"]]],
+["📝","Rédiger les statuts","Objet, capital, gouvernance","Statuts de la société","Les statuts fixent l’objet social, le capital, les pouvoirs et la répartition des parts.",[["Objet","Irrigation intelligente"],["Siège","Tunis"],["Parts fondatrice","60 %"]]],
+["🏦","Libérer le capital","Dépôt en banque","Attestation de libération du capital","La banque confirme le versement des apports des associés.",[["Banque","Compte bloqué"],["Montant","10 000 TND"],["Associés","2 / 2"]]],
+["🧾","Enregistrer les statuts","Recette des finances","Statuts enregistrés (quittance)","L’enregistrement fiscal donne date certaine aux statuts.",[["Service","Recette des finances"],["Quittance","Délivrée"],["Statuts","Enregistrés"]]],
+["🏢","Immatriculer et s’affilier","Registre de commerce, identification fiscale, CNSS","Extrait du registre de commerce et carte d’identification fiscale","Pièces exigées ensuite pour la demande de label sur le portail.",[["Registre","Commerce"],["Identification fiscale","Carte délivrée"],["CNSS","Attestation d’adhésion"]]]];
+const CRIT=[
+["⏳","Existence juridique de 8 ans au plus"],["👥","100 salariés au plus"],["🧾","Total bilan et chiffre d’affaires annuel : 15 millions de dinars au plus chacun"],["💼","Capital détenu à plus de 2/3 par des personnes physiques, fonds d’investissement ou startups étrangères"],["🧠","Modèle économique à forte dimension innovante, notamment technologique"],["📈","Activité à fort potentiel de croissance économique"]];
+const FLOW=[["📤","Dépôt sur le portail"],["🔍","Tri du dossier"],["⚖️","Comité et audition"],["🏅","Décision du ministre"]];
+const TL={Fiscal:'💶 Fiscaux',Social:'👪 Sociaux',Douanier:'📦 Douanier et change',Autres:'✨ Autres appuis'};
+const BEN={
+Fiscal:[["💸","Impôt sur les sociétés","Exonération pendant toute la durée de validité du label."],["📊","Déduction pour les investisseurs","Les revenus ou bénéfices réinvestis au capital d’une startup sont déductibles, dans la limite du revenu ou du bénéfice imposable."],["📈","Plus-values exonérées","Les bénéfices tirés de la cession de titres de startups sont exonérés d’impôt sur la plus-value."],["📌","Conditions pour l’investisseur","Situation fiscale et sociale régulière, nouvelles actions émises, capital non réduit pendant 5 ans, titres non cédés avant 2 ans. Les fonds d’investissement doivent employer au moins 65 % de leurs capitaux dans des startups."]],
+Social:[["🤝","Cotisations sociales","Parts patronale et salariale prises en charge par l’État, via le Fonds national de l’emploi."],["🏖️","Congé pour création de startup","1 an renouvelable une fois, pour 3 fondateurs au plus, avec 3 ans d’ancienneté dans l’emploi d’origine."],["🎓","Bourse Startup","De 1 000 à 5 000 DT nets par mois pendant 12 mois pour un salarié, 1 000 DT pour un non-salarié. Demande dans le mois suivant l’obtention du label. Versée par l’ANETI, non renouvelable avant 3 ans."],["💼","Programmes d’emploi (SIVP)","Le jeune diplômé qui crée une startup ou y est salarié conserve ou reporte son droit aux programmes d’emploi, jusqu’à 3 ans."],["⚖️","Employeur et réintégration","L’employeur ne peut pas s’opposer au congé (autorisation écrite requise d’un employeur privé de moins de 100 salariés) ; réintégration garantie à la fin, même en surnombre."]],
+Douanier:[["🚢","Opérateur économique agréé","Toute startup est considérée comme opérateur économique agréé au sens du code des douanes."],["💱","Compte Startup en devises","Alimenté librement par apports en capital, quasi-fonds propres et recettes d’exploitation."],["💳","Carte technologique internationale","Plafond annuel porté de 10 000 à 100 000 DT pour les paiements sur internet. Le Compte Startup doit être clôturé en cas de retrait ou d’expiration du label."]],
+Autres:[["🛡️","Fonds de garantie","Garantit les participations des investisseurs en cas de liquidation amiable. Gestion confiée à la SOTUGAR."],["🏛️","Marchés publics","Les startups sont des petites entreprises : les acheteurs publics leur réservent 20 % de leurs marchés (décret 2014-1039, art. 20)."],["🧪","Homologation simplifiée","Simplification des procédures d’homologation au niveau du CERT."],["🛡️","Brevets pris en charge","Le ministère prend en charge la procédure de dépôt et les frais d’enregistrement des brevets, au niveau national et, selon les ressources, international."],["🔁","OCA et apports en nature","Plusieurs émissions d’obligations convertibles en actions sont permises, et les actionnaires choisissent eux-mêmes le commissaire aux apports."]]};
+const PAT=[
+["📚","Recherche d’antériorité","Vérifier la nouveauté : tout ce qui était accessible au public avant le dépôt fait partie de l’état de la technique. Attention : les logiciels « en tant que tels » sont exclus (art. 2) ; le brevet doit viser le dispositif technique (capteurs, procédé), pas le code seul."],
+["📄","Dépôt à l’INNORPI","Requête, description et revendications en double exemplaire, dessins si nécessaire, abrégé, pouvoir du mandataire s’il y a lieu, en arabe, français ou anglais, avec paiement des redevances."],
+["✅","Examen de forme et de fond","Le dossier est contrôlé. Le déposant dispose de 3 mois pour le compléter ou répondre aux observations."],
+["📰","Publication","Mention du dépôt publiée au bulletin officiel de l’organisme dans un délai de 18 mois à compter du dépôt."],
+["📜","Délivrance du brevet","Accordée si aucune action en justice n’est introduite dans les 2 mois suivant la publication. Protection : 20 ans à compter du dépôt."],
+["💶","Annuités et coûts","Chaque année à la date anniversaire du dépôt, sous peine de déchéance (6 mois de grâce avec surtaxe). Barème INNORPI en TND TTC : dépôt et 1re annuité 167,600 ; 2e à 5e 60,500 ; 6e à 10e 155,700 ; 11e à 15e 316,350 ; 16e à 20e 596,400 ; revendication à partir de la 11e et priorité : 36,100 chacune."],
+["⚖️","Droits, licences et contrefaçon","Droit exclusif d’exploitation, à exploiter sous 4 ans du dépôt ou 3 ans de la délivrance, sinon risque de licence obligatoire. Cession et licence par écrit. Contrefaçon : amende de 5 000 à 50 000 DT, prescription de 3 ans, saisie-description et mesures à la frontière. Invention de salarié : elle revient à l’employeur si l’employé a une mission inventive, avec compensation équitable."]];
+const DEL=[
+["🏢 Création",["Statuts enregistrés","Extrait du registre de commerce et carte d’identification fiscale","Attestation d’adhésion à la CNSS"]],
+["🏅 Label",["Demande déposée sur le portail Startup","Avis du comité après audition","Décision d’octroi du ministre"]],
+["💰 Avantages",["Compte Startup en devises","Bourse et congé de création","Exonération d’IS, cotisations prises en charge"]],
+["🛡️ Brevet",["Récépissé de dépôt à l’INNORPI","Publication au bulletin officiel","Brevet valable 20 ans"]]];
+
+/* Intro */
+const rb=(i,l,g,p)=>`<button data-g="${g}"${p?` data-p="${p}"`:''}><b>${i}</b>${l}</button>`;
+$('#road').innerHTML=[rb("🧠","Carte",1),rb("💡","Idée",2),rb("🔀","Actions",3)].join('<hr>')+'<hr><div class="rbr">'+
+`<div class="rw"><span class="no">①</span>${rb("🏢","Société",5,1)}<i>+</i>${rb("🏅","Label",6,1)}<i>+</i>${rb("🖥️","Portail",7,1)}</div>`+
+`<div class="rw"><span class="no">②</span>${rb("🏢","Société",5,2)}<i>+</i>${rb("🛡️","Brevet",9,2)}<i>+</i>${rb("📋","Dépôt",10,2)}</div>`+
+`<div class="rw"><span class="no">③</span>${rb("©","Droit d’auteur",12,3)}</div></div><hr>`+
+[rb("💰","Avantages",8),rb("⚖️","Classement",4),rb("📁","Livrables",11)].join('<hr>');
+$$('#road button').forEach(b=>b.onclick=()=>{if(b.dataset.p)setPath(+b.dataset.p);go(+b.dataset.g)});
+
+/* Création */
+$('#steps').innerHTML=STEPS.map((s,i)=>`<button class="st"><span class="n">${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span></button>`).join('');
+const stB=$$('#steps .st');
+function setStep(i){stB.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});const s=STEPS[i],d=$('#doc');
+d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');
+d.innerHTML=`<div class="dh">RÉPUBLIQUE TUNISIENNE · Étape ${i+1} sur ${STEPS.length}</div><h3>${s[0]} ${s[3]}</h3><p>${s[4]}</p>${s[5].map(f=>`<div class="fr"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}<div class="stamp">VALIDÉ ✔</div>`;}
+stB.forEach((b,i)=>b.onclick=()=>{clearT();setStep(i)});
+
+/* Label */
+$('#crit').innerHTML=CRIT.map(c=>`<button class="crit"><span class="bx">✔</span><span>${c[0]} ${c[1]}</span></button>`).join('');
+$('#flow').innerHTML=FLOW.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+const cB=$$('#crit .crit'),fB=$$('#flow div');
+function gauge(){const n=cB.filter(b=>b.classList.contains('ok')).length;$('#gtxt').textContent=`Éligibilité : ${n} critère${n>1?'s':''} sur ${CRIT.length}`;$('#gbar').style.width=(n/CRIT.length*100)+'%';
+const full=n===CRIT.length;fB.forEach(f=>f.classList.remove('on'));$('#cert').classList.remove('on');
+if(full){fB.forEach((f,i)=>later(()=>f.classList.add('on'),i*900+300));later(()=>$('#cert').classList.add('on'),FLOW.length*900+500)}}
+cB.forEach(b=>b.onclick=()=>{clearT();b.classList.toggle('ok');gauge()});
+
+/* Avantages */
+let tab='Fiscal';
+$('#tabs').innerHTML=Object.keys(BEN).map(k=>`<button class="tab">${TL[k]}</button>`).join('');
+const tB=$$('#tabs .tab'),keys=Object.keys(BEN);
+function setTab(i){tB.forEach((b,k)=>b.classList.toggle('on',k===i));$('#ben').innerHTML=BEN[keys[i]].map((c,k)=>`<div class="bc" style="--k:${k}"><b class="ic">${c[0]}</b><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');}
+tB.forEach((b,i)=>b.onclick=()=>{clearT();setTab(i)});
+const BR=[["⚖️","Droit exclusif d’exploitation","Seul le titulaire exploite l’invention, à exploiter sous 4 ans du dépôt ou 3 ans de la délivrance."],["📅","Protection de 20 ans","À compter du dépôt à l’INNORPI, sous réserve du paiement des annuités."],["🤝","Cession et licence","Le droit peut être cédé ou concédé en licence, par écrit : un actif que l’on peut valoriser."],["🚨","Défense contre la contrefaçon","Amende de 5 000 à 50 000 DT, prescription de 3 ans, saisie-description et mesures à la frontière."]];
+const NT0=$('#bnote').textContent,NT1='Le brevet seul ne donne aucun avantage fiscal ni social : ceux-ci viennent du label. Les logiciels « en tant que tels » sont exclus (art. 2) ; dépôt et 1re annuité : 167,600 TND TTC.';
+function setMode(m){$$('#mode .tab').forEach((b,k)=>b.classList.toggle('on',k===m));$('#tabs').style.display=m?'none':'';$('#bnote').textContent=m?NT1:NT0;
+if(m)$('#ben').innerHTML=BR.map((c,k)=>`<div class="bc" style="--k:${k}"><b class="ic">${c[0]}</b><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');else setTab(0)}
+$$('#mode .tab').forEach((b,k)=>b.onclick=()=>{clearT();setMode(k)});
+const AN=[
+{t:'🏅 Label seul',e:['Impôt sur les sociétés exonéré pendant la durée du label','Cotisations sociales prises en charge par l’État','Bourse Startup : 1 000 à 5 000 DT nets par mois pendant 12 mois (salarié)'],d:['Conditions et plafonds : moins de 8 ans, 100 salariés au plus, bilan et CA de 15 M DT au plus','Avantages limités à la durée du label, avec des obligations de suivi (états financiers avant le 31 mars)','Ne protège pas l’invention : aucun droit exclusif']},
+{t:'🛡️ Brevet seul',e:['Aucune économie fiscale ni sociale','Coût : dépôt et 1re annuité 167,600 TND TTC, puis annuités croissantes (environ 5 750 TND sur 20 ans, hors revendications et mandataire : estimation à confirmer auprès de l’INNORPI)'],d:['Logiciels « en tant que tels » exclus (art. 2) : le code seul n’est pas brevetable','Invention rendue publique : publication sous 18 mois','À exploiter sous 4 ans du dépôt ou 3 ans de la délivrance, sinon risque de licence obligatoire']},
+{t:'🏅 + 🛡️ Les deux ensemble',e:['Tous les avantages du label','Frais de brevet pris en charge pour une startup labellisée, après évaluation','Le brevet déposé renforce le dossier de label'],d:['Deux dossiers et deux organismes à suivre : portail Startup et INNORPI','Les conditions du label restent à respecter','Annuités du brevet à surveiller chaque année']}];
+$('#cp1').innerHTML=`<div class='v3'>${AN.map(a=>`<div class='rk2'><h3>${a.t}</h3><h5>💰 Économie</h5><ul>${a.e.map(x=>`<li>${x}</li>`).join('')}</ul><h5>⚠️ Désavantages</h5><ul>${a.d.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`;
+const VD=[['1','Les deux ensemble : label, puis brevet','Le meilleur pour AgriSense : le label apporte l’économie (impôt, cotisations, bourse) et facilite le financement du brevet, qui protège le capteur connecté.'],['2','Label seul','Le bon choix si Mokhtar ne peut en faire qu’un : avantages immédiats pour toute la startup.'],['3','Brevet seul','Le moins adapté : aucun avantage financier, coût croissant, et la partie logicielle et IA ne peut pas être brevetée seule.']];
+$('#cp2').innerHTML=`<div class='vl'>${VD.map((r,i)=>`<div class='vo${i?'':' top'}'><b>${r[0]}</b><span><strong>${r[1]}</strong><br>${r[2]}</span></div>`).join('')}</div><div class='verdict on' style='margin-top:.6em'><h4>★ Pour AgriSense : les deux ensemble</h4><ul><li>AgriSense associe un capteur connecté (un dispositif matériel, brevetable) et une IA (un logiciel, exclu seul par l’art. 2).</li><li>Le label réduit le coût global : impôt exonéré, cotisations prises en charge, frais de brevet pris en charge après évaluation.</li><li>Ordre conseillé : société, label, puis brevet sur le capteur. Le code et l’IA se protègent par le droit d’auteur (OTDAV).</li></ul><p>Si Mokhtar ne peut en choisir qu’un seul : le label.</p></div>`;
+$('#verd').innerHTML='<h4>★ Le label apporte le plus d’avantages économiques ; le brevet protège l’invention</h4><p>Voir l’analyse de l’économie et des désavantages, puis le verdict pour AgriSense.</p>';
+function setCt(i){$$('#ctabs .tab').forEach((b,k)=>b.classList.toggle('on',k===i));[0,1,2].forEach(k=>{$('#cp'+k).style.display=k===i?'':'none'})}
+$$('#ctabs .tab').forEach((b,k)=>b.onclick=()=>{clearT();setCt(k);if(k===0)rankEnter()});
+const OT=['Les bases','Droits et durée','Protégé ou non','Protéger sur otdav.app'];
+$('#otabs').innerHTML=OT.map((t,i)=>`<button class='tab${i?'':' on'}'>${t}</button>`).join('');
+const obc=(ic,t,p,k)=>`<div class='bc' style='--k:${k}'><b class='ic'>${ic}</b><h3>${t}</h3><p>${p}</p></div>`;
+$('#op1').innerHTML=`<div class='ben'>${obc('💰','Droits patrimoniaux','Rémunération pour toute exploitation de l’œuvre : reproduction, communication au public, traduction, adaptation. Ils peuvent être cédés ou transmis par succession.',0)}${obc('🪪','Droits moraux','Paternité de l’œuvre, respect de son intégrité, droit de la retirer de la circulation. Ils sont imprescriptibles et inaliénables.',1)}${obc('⏳','Durée de la protection','Droits patrimoniaux : toute la vie de l’auteur, puis 50 ans à compter du 1er janvier de l’année suivant son décès.',2)}</div><div class='note'>Les titulaires peuvent céder leurs droits à un employeur, à une société de gestion collective ou à un éditeur.</div>`;
+$('#op2').innerHTML=`<div class='v3' style='grid-template-columns:repeat(2,1fr);font-size:.9em'><div class='rk2'><h3>✅ Protégé</h3><ul><li>Les œuvres écrites ou imprimées</li><li>Les œuvres numériques et les logiciels</li><li>Les cartes, dessins et reproductions graphiques de nature scientifique ou artistique</li><li>Les œuvres photographiques et audiovisuelles</li></ul></div><div class='rk2'><h3>⛔ Non protégé</h3><ul><li>Les idées, procédures, méthodes de fonctionnement ou concepts mathématiques, en tant que tels</li><li>Les textes officiels (législatifs, administratifs, judiciaires)</li><li>Les nouvelles du jour et faits divers de simple information de presse</li></ul></div></div><div class='note'>Pour AgriSense : le code, l’interface et la documentation sont protégés ; l’idée et la méthode de fonctionnement, en tant que telles, ne le sont pas.</div>`;
+$('#op3').innerHTML=`<div class='app-w gp otd rv' id='ot'><div class='tb'><i></i><i></i><i></i><span id='ourl'>otdav.app/signup</span></div><div class='gh'><b>OTDAV</b><span>Accueil · Connaître l’OTDAV · Cadre juridique</span><span class='sim'>Simulation pédagogique</span></div><div class='stp' id='ost'></div><div class='pbody'><div class='pform' id='of'></div><aside class='pas' id='oa'></aside></div></div>`;
+const OBL=[['Créateur','Tout créateur peut protéger ses œuvres originales littéraires, scientifiques ou artistiques : compositions musicales, œuvres écrites ou imprimées, logiciels, etc.'],['Utilisateurs','Toute exploitation d’une œuvre protégée nécessite l’autorisation préalable de l’auteur ou de son représentant légal, contre rémunération.'],['Sensibilisation','Mieux comprendre et promouvoir le respect de la propriété littéraire et artistique.'],['Œuvres protégées','Le cadre des œuvres concernées par le droit d’auteur : ce que la loi protège, et ce qu’elle ne protège pas.']];
+const OD0={nom:'Mokhtar B.',mail:'mokhtar@agrisense.tn',acct:false,step:0};
+let OQ={...OD0};
+function otdAside(){const x=OQ;
+$('#oa').innerHTML='<h4>Ce que dit le site</h4>'+CD('ok','Œuvres protégées','Œuvres écrites, numériques, logiciels, musique, photographies, dessins, cartes…')+CD('ok','Dès la création','Les œuvres originales sont protégées dès leur création')+CD('ko','Les idées ne sont pas protégées','Idées, procédures, méthodes de fonctionnement : exclues, en tant que telles')+CD('ko','Textes officiels et faits divers','Textes législatifs, administratifs, judiciaires, simples informations de presse')+CD(x.acct?'ok':'wa','Compte OTDAV',x.acct?'Créé : la demande se fait depuis le tableau de bord':'À créer d’abord, puis soumettre le dossier')+'<div class="note2">L’OTDAV est un établissement public sous la tutelle du ministère de la Culture (décret n° 2013-2860).</div>'}
+function otdRender(){const s=OQ.step,x=OQ;
+$('#ourl').textContent=s===0?'otdav.app':'otdav.app/signup';
+$('#ost').innerHTML=['Accueil','Créer un compte'].map((n,i)=>`<button class="${i===s?'on':i<s?'done':''}" onclick="otdGo(${i})">${i<s?'✓':i+1} ${n}</button>`).join('');
+let b='';
+if(s===0)b=`<div style="display:flex;gap:.8em;align-items:center;flex-wrap:wrap;margin-bottom:.6em"><b>Accueil</b><span>Connaître l’OTDAV</span><span>Cadre juridique</span><span style="margin-left:auto"><small>Langue : Français · العربية</small></span></div><div style="display:flex;gap:.5em;margin-bottom:.8em"><button class="att">Connexion</button><button class="pbtn" onclick="otdGo(1)">Créer un compte &amp; protéger</button></div><div class="row2" style="grid-template-columns:1fr 1fr">${OBL.map(c=>`<div class="rk3" style="border:1px solid #dbe3ec;border-radius:8px;padding:.5em .7em"><b>${c[0]}</b><br><small>${c[1]}</small><br><small><u>Détails</u></small></div>`).join('')}</div>`;
+if(s===1)b=`<h4>Créer un compte pour protéger vos contenus</h4><p class="note2" style="margin:0 0 .6em">Les demandes de protection se font depuis le tableau de bord. Créez d’abord votre compte, puis soumettez votre dossier.</p><div class="row2"><div class="fld"><label>Nom</label><input value="${esc(x.nom)}" oninput="otdS('nom',this.value)"></div><div class="fld"><label>Email</label><input value="${esc(x.mail)}" oninput="otdS('mail',this.value)"></div></div><div class="fld"><label>Mot de passe</label><input type="password" value="motdepasse"></div>`+(x.acct?`<div class="recu"><b>✓ Compte créé</b><br><small>Prochaine étape : soumettre votre dossier depuis le tableau de bord.</small></div>`:`<div style="margin-top:.6em"><button class="pbtn" onclick="otdAcct()">Créer un compte</button> <small>Vous avez déjà un compte ? <u>Se connecter</u></small></div>`);
+$('#of').innerHTML=b;otdAside()}
+function otdS(k,v){OQ[k]=v}
+function otdGo(i){OQ.step=i;otdRender()}
+function otdAcct(){OQ.acct=true;otdRender()}
+function otdEnter(a){OQ={...OD0};otdRender();if(!a)return;later(()=>otdGo(1),2800);later(()=>otdAcct(),6000)}
+$('#ot').addEventListener('pointerdown',clearT);
+function setOt(i,a){$$('#otabs .tab').forEach((b,k)=>b.classList.toggle('on',k===i));[0,1,2,3].forEach(k=>{$('#op'+k).style.display=k===i?'':'none'});if(i===3)otdEnter(a)}
+$$('#otabs .tab').forEach((b,k)=>b.onclick=()=>{clearT();setOt(k)});
+
+/* Brevet */
+$('#pipe').insertAdjacentHTML('beforeend',PAT.map((p,i)=>`<button class="pp"><b>${p[0]}</b><strong>${p[1]}</strong></button>`).join(''));
+const pB=$$('#pipe .pp');
+function setP(i){pB.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});$('#pfill').style.width=(i/(PAT.length-1)*90)+'%';const d=$('#pdet');d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');d.innerHTML=`<h3>${PAT[i][0]} ${PAT[i][1]}</h3><p>${PAT[i][2]}</p>`;}
+pB.forEach((b,i)=>b.onclick=()=>{clearT();setP(i)});
+
+/* Livrables */
+$('#dl').innerHTML=DEL.map((d,i)=>`<div class="dc rv" style="--i:${i+2}"><h3>${d[0]}</h3>${d[1].map(x=>`<div><span>📄</span>${x}</div>`).join('')}</div>`).join('');
+
+function dash(){showView('dash');$$('#dash [data-n]').forEach(e=>{const n=+e.dataset.n,s=e.dataset.s||'',t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);e.textContent=Math.round(n*k)+s;if(k<1)requestAnimationFrame(f)})(t0)})}
+let planned=false;$('#plan').onclick=()=>{planned=!planned;$('#plan').textContent=planned?'Planifié ✔':'Planifier';$('#nx').textContent=planned?'Demain 06:30':'En attente'};
+const MX=[
+{c:"#ff6a2f",ic:"🏅",t:"Action 1 · Le label Startup",law:"Loi n° 2018-20 · capital détenu à plus de 2/3 par des personnes physiques ou des fonds · réponse sous 30 jours",F:[1060,160,300,100],cs:[
+{k:"Cas 1 · Pas encore de société",ch:["🏷️ Pré-label · 6 mois","🏢 Création de l’entreprise","🏅 Label Startup","💰 Avantages"],x:985,y:248,w:455,h:104,from:[1120,210]},
+{k:"Cas 2 · Société déjà créée",ch:["🏢 Entreprise","🏅 Label Startup","💰 Avantages"],x:985,y:368,w:455,h:84,from:[950,210],via:[940,410]}]},
+{c:"#35b6c4",ic:"🛡️",t:"Action 2 · Le brevet (INNORPI)",law:"Loi n° 2000-84 · protection de 20 ans · contrefaçon : 5 000 à 50 000 DT d’amende",F:[245,430,300,104],cs:[
+{k:"Cas 1 · Brevet d’abord",ch:["🛡️ Brevet","🏛️ INNORPI","🏢 Entreprise"],x:15,y:235,w:460,h:90,from:[245,378],up:1},
+{k:"Cas 2 · Entreprise d’abord",ch:["🏢 Entreprise","🛡️ Brevet","🏛️ INNORPI"],x:15,y:540,w:460,h:90,from:[245,482]}]},
+{c:"#2a1fb8",ic:"©",t:"Action 3 · Droit d’auteur (OTDAV)",law:"Loi n° 94-36 · le dépôt fait foi jusqu’à preuve du contraire",F:[1060,540,300,90],cs:[
+{k:"Cas 1 · Protéger l’œuvre",ch:["© Droit d’auteur","🎼 OTDAV"],x:985,y:615,w:455,h:76,from:[1120,585]}]}];
+function mxBuild(){
+const W=1456,H=819,C=[728,430],pc=(x,y)=>`left:${x/W*100}%;top:${y/H*100}%`,pr=(x,y,w,h)=>`${pc(x,y)};width:${w/W*100}%;height:${h/H*100}%`;
+const ell=(cx,cy,a,b,tx,ty)=>{const dx=tx-cx,dy=ty-cy,t=1/Math.hypot(dx/a,dy/b);return [cx+dx*t,cy+dy*t]};
+const rc=(cx,cy,w,h,tx,ty)=>{const dx=tx-cx,dy=ty-cy,t=Math.min(w/2/Math.abs(dx||1e-9),h/2/Math.abs(dy||1e-9));return [cx+dx*t,cy+dy*t]};
+let sv='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 8.5 5 1 9" fill="none" stroke="#111" stroke-width="1.5"/></marker></defs>';
+let h=`<div class="tt" style="${pr(728,60,378,60)}"><i></i><i></i><span><u></u>Idée → Action</span></div>
+<div class="yb" style="${pr(728,292,150,128)}"><span style="font-size:5em;line-height:1">💡</span></div>
+<div class="pk" style="${pc(728,430)}"><span><b style="font-size:2.5em">Naissance de l’idée</b><small style="font-size:1.5em">( le point de départ )</small></span></div>`;
+MX.forEach((b,i)=>{const [fx,fy,fw,fh]=b.F,s=ell(C[0],C[1],185,52,fx,fy),e0=rc(fx,fy,fw,fh,C[0],C[1]),dx=e0[0]-s[0],dy=e0[1]-s[1],l=Math.hypot(dx,dy),e=[e0[0]-dx/l*7,e0[1]-dy/l*7],q=[(s[0]+e[0])/2-dy*.12,(s[1]+e[1])/2+dx*.12],d=`M${s[0]} ${s[1]}Q${q[0]} ${q[1]} ${e[0]} ${e[1]}`;
+sv+=`<path class="ar big" data-b="${i}" style="--d:${i}" d="${d}" marker-end="url(#ah)"/><circle r="5" fill="${b.c}"><animateMotion dur="${3+i*.5}s" repeatCount="indefinite" path="${d}"/></circle>`;
+h+=`<div class="nd nf" data-b="${i}" style="${pr(fx,fy,fw,fh)};border-color:${b.c}"><div>${b.t}<small>${b.law}</small></div></div><div class="nn" style="${pc(fx-fw/2,fy-fh/2)};border-color:${b.c};color:${b.c}"><b>${i+1}</b></div><div class="ni" style="${pc(fx+fw/2-8,fy-fh/2-6)}">${b.ic}</div>`;
+b.cs.forEach(c=>{const ey=c.y+c.h/2;let d2;if(c.via)d2=`M${c.from[0]} ${c.from[1]}Q${c.via[0]} ${c.via[1]} ${c.x-6} ${ey}`;else if(c.up)d2=`M${c.from[0]} ${c.from[1]}L${c.from[0]} ${c.y+c.h+6}`;else d2=`M${c.from[0]} ${c.from[1]}L${c.from[0]} ${c.y-6}`;
+sv+=`<path class="ar" data-b="${i}" style="--d:${i+2}" d="${d2}" marker-end="url(#ah)"/>`;
+h+=`<div class="lb cs" data-b="${i}" style="${pr(c.x,c.y,c.w,c.h)};border-color:${b.c}"><b style="color:${b.c}">${c.k}</b><div class="ch">${c.ch.map((x,k)=>(k?`<i>${c.j||'→'}</i>`:'')+`<div class="cb" style="border-color:${b.c}">${x}</div>`).join('')}</div></div>`})});
+$('#mxs').innerHTML=sv;$('#mxh').innerHTML=h;
+$$('#mxs path.ar').forEach(q=>q.style.setProperty('--len',Math.ceil(q.getTotalLength())+2))}
+function mxSet(i){$('#mx').classList.add('dim');$$('#mx [data-b]').forEach(e=>e.classList.toggle('sel',+e.dataset.b===i))}
+function mxEnter(){mxSet(0);for(let k=1;k<MX.length;k++)later(()=>mxSet(k),k*5200+900)}
+$('#mx').addEventListener('click',e=>{const t=e.target.closest('.nd,.lb');if(t){clearT();mxSet(+t.dataset.b)}});
+mxBuild();
+$$('#mx .cb').forEach(c=>{if(/OTDAV/.test(c.textContent)){c.style.cursor='pointer';c.title='Ouvrir : Protéger sur otdav.app';c.setAttribute('role','button')}});
+$('#mx').addEventListener('click',e=>{const c=e.target.closest('.cb');if(c&&/OTDAV/.test(c.textContent)){e.stopPropagation();setPath(3);go(12);clearT();setOt(3,1)}},true);
+const VK=['dash','parc','capt','irr','meteo','alert','rap'];
+const hdr=(t,s)=>`<div class='hd'><span><b>${t}</b><br><small>${s}</small></span><span class='live'>Données en temps réel</span></div>`;
+const rw=(a,b,c,k)=>`<div class='tr'><span>${a}</span><b>${b}</b><span class='${k}'>${c}</span></div>`;
+const kpi=a=>`<div class='kp'>${a.map(x=>`<div><small>${x[0]}</small><b style='font-size:1.4em'>${x[1]}</b></div>`).join('')}</div>`;
+const cd=(t,b)=>`<div class='card'><h4>${t}</h4>${b}</div>`;
+const VW={
+parc:()=>hdr('Parcelles','4 parcelles · 12,5 ha')+`<div class='mid'>`+cd('Humidité par parcelle',rw('Nord · Oliviers · 4,2 ha','38 %','Optimal','pg')+rw('Sud · Tomates · 2,3 ha','24 %','Irriguer','pw')+rw('Est · Blé · 3,6 ha','51 %','Optimal','pg')+rw('Ouest · Agrumes · 2,4 ha','33 %','Surveillance','ps'))+cd('À surveiller',rw('Sud','< 30 %','Urgent','pw')+rw('Ouest','33 %','Suivi','ps'))+`</div>`,
+capt:()=>hdr('Capteurs','131 capteurs installés · 128 actifs')+kpi([['Actifs','128 / 131'],['Hors ligne','3'],['Batterie moyenne','82 %'],['Dernière synchro','il y a 2 min']])+`<div class='mid'>`+cd('Capteurs à vérifier',rw('S-047 · Sud','9 %','Batterie faible','pw')+rw('S-112 · Est','—','Hors ligne','pw')+rw('S-129 · Ouest','Faible','Signal faible','ps'))+cd('Réseau',rw('Passerelles','4 / 4','Actives','pg')+rw('Mesure','15 min','Fréquence','pg'))+`</div>`,
+irr:()=>hdr('Irrigation','Planning des prochains jours')+`<div class='mid'>`+cd('Planning',rw('Sud · Tomates','Demain 06:30',planned?'Planifié ✔':'À planifier',planned?'pg':'pw')+rw('Ouest · Agrumes','Jeudi 07:00','Prévu','pg')+rw('Nord · Oliviers','—','Inutile','pg'))+cd('Eau économisée',`<b style='font-size:1.8em;font-weight:500'>31 %</b><br><small>ce mois · environ 140 L de moins demain</small>`)+`</div>`,
+meteo:()=>hdr('Météo','Cap Bon · prévisions sur 4 jours')+kpi([['Aujourd’hui ☀️','24 °C'],['Demain ☀️','26 °C'],['Jeudi ⛅','25 °C'],['Vendredi 🌦️','22 °C']])+`<div class='mid'>`+cd('Pluie prévue',rw('Aujourd’hui','0 mm','Aucune','pg')+rw('Demain','0 mm','Aucune','pg')+rw('Jeudi','0 mm','Aucune','pg')+rw('Vendredi','2 mm','Légère','ps'))+cd('Impact sur l’irrigation','<small>L’IA reporte l’arrosage quand une pluie utile est prévue.</small>')+`</div>`,
+alert:()=>hdr('Alertes','3 alertes actives')+cd('Alertes actives',rw('Parcelle Sud sous le seuil de 30 %','Il y a 1 h','Urgent','pw')+rw('Capteur S-047 · batterie faible','Il y a 3 h','À traiter','ps')+rw('Capteur S-112 · hors ligne','Hier','À traiter','ps')),
+rap:()=>hdr('Rapports','Documents générés par AgriSense')+cd('Rapports disponibles',rw('Bilan mensuel de l’eau','Novembre','PDF','pg')+rw('Historique d’irrigation','4 parcelles','CSV','pg')+rw('Dossier pour le comité de labellisation','Indicateurs','PDF','pg'))};
+function showView(k){const d=$('#mdash'),v=$('#vw');if(!d||!v)return;$$('#dash aside a').forEach((a,i)=>a.classList.toggle('on',VK[i]===k));
+if(k==='dash'){d.style.display='';v.style.display='none';return}
+v.innerHTML=VW[k]();d.style.display='none';v.style.display='flex'}
+$$('#dash aside a').forEach((a,i)=>a.onclick=()=>showView(VK[i]));
+
+/* ---------- Interface 1 : portail Startup ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PD={type:'societe',denom:'AgriSense SAS',forme:'SAS',date:'2025-03-12',cap:78,eff:12,bilan:0.4,ca:0.25,inn:'Capteurs connectés et IA prédictive des besoins en eau, sans équivalent local.',cro:'Marché agricole tunisien puis export, modèle d’abonnement reproductible.',eq:'Ingénieurs en électronique et en data science, 5 ans d’expérience.',prix:'',docs:[0,0,0,0],step:0,sent:false};
+let P={...PD,docs:[0,0,0,0]};
+const PS=["Société","Plafonds","Modèle économique","Pièces","Envoi"];
+const PDOC=["Extrait du registre de commerce et carte d’identification fiscale","Copie des statuts et du registre des actionnaires","Attestation d’adhésion à la CNSS avec liste nominative des salariés","États financiers de l’année précédant la demande"];
+const CD=(c,t,s)=>`<div class="cd"><s class="${c}">${c==='ok'?'✓':c==='ko'?'✗':'…'}</s><div>${t}<small>${s}</small></div></div>`;
+function pConds(){const an=(Date.now()-new Date(P.date))/31557600000,p=P.type==='personne',fil=t=>t.trim().length>20;
+return [[p?'':(an>=0&&an<=8?'ok':'ko'),'Existence juridique de 8 ans au plus',p?'À satisfaire avant la fin du pré-label':(an>=0?an.toFixed(1).replace('.',',')+' an(s) · art. 3-1':'Date invalide')],
+[p?'':(P.eff<=100&&P.bilan<=15&&P.ca<=15?'ok':'ko'),'Effectif ≤ 100 · bilan ≤ 15 M DT · CA ≤ 15 M DT',p?'À satisfaire avant la fin du pré-label':`${P.eff} salariés · ${P.bilan} / ${P.ca} M DT · art. 3-2`],
+[p?'':(P.cap>200/3?'ok':'ko'),'Capital détenu à plus de 2/3 par des personnes physiques, fonds d’investissement ou startups étrangères',p?'À satisfaire avant la fin du pré-label':`${P.cap} % · art. 3-3`],
+[fil(P.inn)?'wa':'ko','Modèle économique à forte dimension innovante',fil(P.inn)?'Examiné par le comité · art. 3-4':'À renseigner'],
+[fil(P.cro)?'wa':'ko','Fort potentiel de croissance économique',fil(P.cro)?'Examiné par le comité · art. 3-5':'À renseigner']]}
+function pOk(){const c=pConds(),p=P.type==='personne';return c[3][0]==='wa'&&c[4][0]==='wa'&&(p||(c[0][0]==='ok'&&c[1][0]==='ok'&&c[2][0]==='ok'&&P.docs.every(Boolean)))}
+function pAside(){const c=pConds(),p=P.type==='personne',n=P.docs.filter(Boolean).length;
+$('#pa').innerHTML='<h4>Assistant d’éligibilité</h4>'+c.map(r=>CD(r[0],r[1],r[2])).join('')+(p?CD('','Pièces de la société','Déposées avant la fin du pré-label'):CD(n===4?'ok':'wa',`Pièces jointes ${n}/4`,'Art. 4 du décret n° 2018-840'))+`<div class="note2">Comité de labellisation : 9 membres, avis favorable de 5 membres au moins, après audition.</div>`;
+const b=$('#psend');if(b)b.disabled=!pOk()}
+function pRender(){const s=P.step,p=P.type==='personne',x=P;
+$('#pst').innerHTML=PS.map((n,i)=>`<button class="${i===s?'on':i<s?'done':''}" onclick="pGo(${i})">${i<s?'✓':i+1} ${n}</button>`).join('');
+let b='';
+if(s===0)b=`<h4>Identité du demandeur</h4><div class="fld"><label>Je dépose ma demande en tant que</label><div class="row2"><button class="att ${!p?'on':''}" onclick="pT('societe')">Société existante</button><button class="att ${p?'on':''}" onclick="pT('personne')">Porteur de projet (personne physique)</button></div>${p?'<small>Pré-label de 6 mois : la société doit être constituée avant son expiration.</small>':''}</div>
+<div class="row2"><div class="fld"><label>Dénomination</label><input value="${esc(x.denom)}" oninput="pS('denom',this.value)"></div><div class="fld"><label>Forme juridique</label><select onchange="pS('forme',this.value)">${['SAS','SARL','SUARL','SA'].map(f=>`<option ${f===x.forme?'selected':''}>${f}</option>`).join('')}</select></div></div>
+<div class="row2"><div class="fld"><label>Date de constitution</label><input type="date" value="${x.date}" oninput="pS('date',this.value)"></div><div class="fld"><label>Capital détenu par des personnes physiques, fonds ou startups étrangères : <b id="pcv">${x.cap} %</b></label><input type="range" min="0" max="100" value="${x.cap}" oninput="pS('cap',this.value);$('#pcv').textContent=this.value+' %'"></div></div>`;
+if(s===1)b=`<h4>Plafonds (art. 3-2 et décret)</h4><div class="row2"><div class="fld"><label>Effectif (plafond : 100)</label><input type="number" min="0" value="${x.eff}" oninput="pS('eff',this.value)"></div><div class="fld"><label>Total bilan, en M DT (plafond : 15)</label><input type="number" step="0.1" min="0" value="${x.bilan}" oninput="pS('bilan',this.value)"></div></div><div class="fld"><label>Chiffre d’affaires annuel, en M DT (plafond : 15)</label><input type="number" step="0.05" min="0" value="${x.ca}" oninput="pS('ca',this.value)"></div><small>Objectifs après l’octroi : 10 salariés et 300 000 DT à 3 ans, 30 salariés et 1 M DT à 5 ans.</small>`;
+if(s===2)b=`<h4>Formulaire : modèle économique du projet</h4>${[['inn','Aspects d’innovation et facteurs différenciants'],['cro','Facteurs de concrétisation du fort potentiel de développement économique'],['eq','Qualifications scientifiques, techniques et expérience de l’équipe'],['prix','Prix, récompenses obtenus et brevet d’invention déposé (selon le cas)']].map(f=>`<div class="fld"><label>${f[1]}</label><textarea rows="2" oninput="pS('${f[0]}',this.value)">${esc(x[f[0]])}</textarea></div>`).join('')}`;
+if(s===3)b=`<h4>Pièces à joindre</h4>${p?'<small>Ces pièces sont à déposer avant la fin du pré-label.</small>':''}`+PDOC.map((d,i)=>`<div class="cd"><button class="att ${x.docs[i]?'on':''}" onclick="pDoc(${i})">${x.docs[i]?'✓ Joint':'+ Joindre'}</button><span>${d}</span></div>`).join('');
+if(s===4)b=`<h4>Récapitulatif et dépôt</h4><div class="cd"><div><b>${esc(x.denom)}</b> · ${x.forme} · demande de ${p?'pré-label (6 mois)':'label Startup'}<small>Constituée le ${x.date} · capital ${x.cap} % · ${x.eff} salariés</small></div></div>`+(x.sent?`<div class="recu"><b>✓ Demande déposée</b><br>Accusé n° LBL-2026-0481 · ${p?'réponse sous 30 jours ; pré-label de 6 mois en cas d’avis favorable ; société à constituer et dossier à compléter avant l’expiration, réponse sous 3 jours après complétude. Dépôt du 1er au 8 du mois, frais de 100 TND.':'réponse sous 30 jours ; sans réponse au bout de 60 jours, l’avis favorable est réputé acquis.'}<br><small>Le comité ne rend un avis favorable qu’après avoir auditionné le postulant.</small></div>`:`<div style="margin-top:.8em"><button class="pbtn" id="psend" onclick="pSend()">Déposer la demande</button></div>`);
+$('#pf').innerHTML=b+(s<4?`<div style="margin-top:.5em"><button class="pbtn" onclick="pGo(${s+1})">Suivant →</button></div>`:'');pAside()}
+function pS(k,v,r){P[k]=typeof PD[k]==='number'?(parseFloat(v)||0):v;r?pRender():pAside()}
+function pT(t){P.type=t;pRender()}function pGo(i){P.step=i;pRender()}function pDoc(i){P.docs[i]=P.docs[i]?0:1;pRender()}
+function pSend(){if(pOk()){P.sent=true;pRender()}}
+function portalEnter(){P={...PD,docs:[0,0,0,0]};pRender();later(()=>pGo(1),2600);later(()=>pGo(2),4800);later(()=>pGo(3),7000);[0,1,2,3].forEach(i=>later(()=>pDoc(i),7600+i*600));later(()=>pGo(4),10800);later(()=>pSend(),13000)}
+$('#pt').addEventListener('pointerdown',clearT);
+
+/* ---------- Interface 2 : dépôt de brevet (INNORPI) ---------- */
+const QD={titre:'Capteur connecté d’humidité du sol à transmission basse consommation',depos:'AgriSense SAS, Tunis',inv:'Mokhtar B.',etr:false,mand:'',lang:'Français',nat:0,nou:false,act:false,ind:false,claims:8,prio:false,aide:false,docs:[0,0,0,0,0,0],sent:false,t:-1,step:0};
+let Q={...QD,docs:[0,0,0,0,0,0]};
+const QN=[["Dispositif matériel (capteur connecté)",1,"Produit susceptible d’application industrielle (art. 1 et 6)"],["Procédé de fabrication",1,"Procédé de fabrication (art. 1)"],["Logiciel en tant que tel",0,"Exclu : méthodes en matière de logiciels (art. 2)"],["Découverte ou théorie scientifique",0,"Exclu : découvertes et théories scientifiques (art. 2)"],["Variété végétale",0,"Non brevetable (art. 3)"],["Méthode de traitement thérapeutique",0,"Exclu (art. 2)"]];
+const QDOC=["Description de l’invention (2 exemplaires)","Revendications (2 exemplaires)","Dessins (si nécessaires)","Abrégé descriptif","Justificatif de paiement des redevances","Pouvoir du mandataire (sans légalisation)"];
+const QT=[["Dépôt enregistré","La date de dépôt est celle de la présentation conforme (art. 25)"],["Examen de forme","3 mois pour combler les insuffisances (art. 29)"],["Examen de fond","Brevetabilité, description et revendications (art. 30)"],["Publication","Au bulletin officiel, dans les 18 mois du dépôt (art. 31)"],["Délivrance","Si aucune action en justice dans les 2 mois suivant la publication (art. 33)"],["Protection de 20 ans","À compter du dépôt, sous réserve des annuités (art. 36)"]];
+const qNeed=()=>QDOC.map((d,i)=>i<5||Q.etr||Q.mand.trim().length>0);
+function qOk(){const nd=qNeed();return !!QN[Q.nat][1]&&Q.nou&&Q.act&&Q.ind&&(!Q.etr||Q.mand.trim().length>0)&&nd.every((r,i)=>!r||Q.docs[i])}
+function qAside(){const x=Q,n=QN[x.nat],nd=qNeed(),req=nd.filter(Boolean).length,got=nd.filter((r,i)=>r&&x.docs[i]).length,fee=167.6+Math.max(0,x.claims-10)*36.1+(x.prio?36.1:0),f=v=>v.toFixed(3).replace('.',',');let h;
+if(x.sent)h='<h4>Suivi · demande n° BR-2026-0137</h4>'+QT.map((t,i)=>CD(i<=x.t?'ok':'wa',t[0],t[1])).join('')+'<div class="note2">Annuités (TND TTC) : 2e à 5e 60,500 · 6e à 10e 155,700 · 11e à 15e 316,350 · 16e à 20e 596,400. Délai de grâce de 6 mois avec surtaxe, sinon déchéance. Exploitation de l’invention : 4 ans après le dépôt ou 3 ans après la délivrance, le délai le plus long.</div>';
+else h='<h4>Contrôle automatique</h4>'+CD(n[1]?'ok':'ko','Objet de l’invention',n[2])+CD(x.nou?'ok':'ko','Nouveauté','Art. 4 : absente de l’état de la technique')+CD(x.act?'ok':'ko','Activité inventive','Art. 5 : non évidente pour l’homme du métier')+CD(x.ind?'ok':'ko','Application industrielle','Art. 6 : fabriquée ou utilisée dans l’industrie ou l’agriculture')+CD(!x.etr||x.mand.trim()?'ok':'ko','Représentation','Non résident : mandataire domicilié en Tunisie requis (art. 20)')+CD(got===req?'ok':'wa',`Pièces ${got}/${req}`,'Art. 21 : requête, description, revendications, dessins, abrégé')+CD('wa','Redevances : '+f(fee)+' TND TTC',`Dépôt et 1re annuité 167,600${x.claims>10?' + '+(x.claims-10)+' revendication(s) à partir de la 11e (36,100 chacune)':''}${x.prio?' + priorité 36,100':''}`)+(x.aide?CD('wa','Prise en charge demandée','Via le portail Startup, avec pièces justificatives et devis ; évaluation préalable'):'');
+$('#qa').innerHTML=h;const b=$('#qsend');if(b)b.disabled=!qOk()}
+function qRender(){const s=Q.step,x=Q;
+$('#qst').innerHTML=["Requête","Dossier","Brevetabilité et envoi"].map((n,i)=>`<button class="${i===s?'on':i<s?'done':''}" onclick="qGo(${i})">${i<s?'✓':i+1} ${n}</button>`).join('');
+let b='';
+if(s===0)b=`<h4>Requête de brevet d’invention</h4><div class="fld"><label>Titre de l’invention</label><input value="${esc(x.titre)}" oninput="qS('titre',this.value)"></div><div class="row2"><div class="fld"><label>Déposant (nom et adresse)</label><input value="${esc(x.depos)}" oninput="qS('depos',this.value)"></div><div class="fld"><label>Inventeur (nom et prénom)</label><input value="${esc(x.inv)}" oninput="qS('inv',this.value)"></div></div><div class="row2"><div class="fld"><label>Langue de la demande</label><select onchange="qS('lang',this.value)">${['Arabe','Français','Anglais'].map(l=>`<option ${l===x.lang?'selected':''}>${l}</option>`).join('')}</select></div><div class="fld"><label>Déposant non résident en Tunisie ?</label><button class="att ${x.etr?'on':''}" onclick="qT('etr')">${x.etr?'Oui : mandataire obligatoire':'Non : dépôt direct possible'}</button></div></div><div class="fld"><label>Mandataire domicilié en Tunisie ${x.etr?'(obligatoire)':'(facultatif)'}</label><input value="${esc(x.mand)}" placeholder="Nom, prénom et adresse" oninput="qS('mand',this.value)"></div>`;
+if(s===1)b='<h4>Pièces du dossier</h4>'+QDOC.map((d,i)=>`<div class="cd"><button class="att ${x.docs[i]?'on':''}" onclick="qD(${i})">${x.docs[i]?'✓ Joint':'+ Joindre'}</button><span>${d}${qNeed()[i]?'':' <small>(si mandataire)</small>'}</span></div>`).join('')+`<div class="row2" style="margin-top:.6em"><div class="fld"><label>Nombre de revendications</label><input type="number" min="1" value="${x.claims}" oninput="qS('claims',+this.value||0)"></div><div class="fld"><label>Priorité d’un dépôt à l’étranger ?</label><button class="att ${x.prio?'on':''}" onclick="qT('prio')">${x.prio?'Oui : redevance de priorité':'Non'}</button></div></div>`;
+if(s===2)b=`<h4>Conditions de brevetabilité</h4><div class="fld"><label>Nature de l’objet</label><select onchange="qS('nat',+this.value)">${QN.map((n,i)=>`<option value="${i}" ${i===x.nat?'selected':''}>${n[0]}</option>`).join('')}</select></div><div class="row2">`+[['nou','Nouvelle (art. 4)'],['act','Activité inventive (art. 5)'],['ind','Application industrielle (art. 6)'],['aide','Prise en charge des frais (startup labellisée)']].map(k=>`<button class="att ${x[k[0]]?'on':''}" onclick="qT('${k[0]}')">${x[k[0]]?'✓ ':''}${k[1]}</button>`).join('')+'</div>'+(x.sent?`<div class="recu" style="margin-top:.7em"><b>✓ Demande déposée</b><br>Récépissé n° BR-2026-0137 · ${esc(x.titre)}<br><small>Les brevets sont délivrés aux risques et périls des demandeurs, sans garantie de l’État (art. 35).</small></div>`:`<div style="margin-top:.8em"><button class="pbtn" id="qsend" onclick="qSend()">Déposer la demande</button></div>`);
+$('#qf').innerHTML=b+(s<2?`<div style="margin-top:.5em"><button class="pbtn" onclick="qGo(${s+1})">Suivant →</button></div>`:'');qAside()}
+function qS(k,v){Q[k]=v;if(k==='nat')qRender();else qAside()}
+function qT(k){Q[k]=!Q[k];qRender()}function qGo(i){Q.step=i;qRender()}function qD(i){Q.docs[i]=Q.docs[i]?0:1;qRender()}
+function qSend(){if(!qOk())return;Q.sent=true;Q.t=0;qRender();for(let i=1;i<6;i++)later(()=>{Q.t=i;qAside()},i*1300)}
+function pformEnter(){Q={...QD,docs:[0,0,0,0,0,0]};qRender();later(()=>qGo(1),2400);[0,1,2,3,4].forEach(i=>later(()=>qD(i),3000+i*550));later(()=>{Q.claims=12;qRender()},6000);later(()=>qGo(2),7400);later(()=>qT('nou'),8200);later(()=>qT('act'),8800);later(()=>qT('ind'),9400);later(()=>qT('aide'),10200);later(()=>qSend(),11200)}
+$('#qt').addEventListener('pointerdown',clearT);
+
+/* Trois actions + classement */
+const RKL=[["Impôt sur les sociétés exonéré","pendant toute la durée du label"],["Cotisations sociales prises en charge","parts patronale et salariale, par l’État"],["Bourse Startup","1 000 à 5 000 DT nets par mois pendant 12 mois"],["Compte Startup en devises, carte technologique, opérateur agréé","avantages douaniers et de change"],["Attrait pour les investisseurs","déduction fiscale et plus-values exonérées"]];
+const RKB=[["Droit exclusif d’exploiter l’invention","contrefaçon : 5 000 à 50 000 DT d’amende"],["Protection de 20 ans","à compter du dépôt, auprès de l’INNORPI"],["Cession et licences","pour valoriser l’invention"],["Renforce le dossier de label","le brevet déposé est cité dans le formulaire ; frais pris en charge pour une startup labellisée"]];
+const rk=(t,sub,A)=>`<h3>${t}</h3><small>${sub}</small><ol>${A.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>`;
+const SER=[['🛡️ Brevet seul','#35b6c4'],['🏅 Label seul','#ff6a2f'],['🏅 + 🛡️ Les deux ensemble','var(--gold)']];
+const CRI=[['💰 Économie','impôt, cotisations, bourse',[0,5,5]],['🛡️ Protection du capteur','droit exclusif de 20 ans',[5,0,5]],['📈 Investisseurs','déduction fiscale, plus-values exonérées',[1,5,5]],['💶 Coût (5 = le moins cher)','',[2,4,4]],['🗂️ Simplicité','un organisme, ou deux à suivre',[3,4,2]],['🎯 Adapté à AgriSense','capteur brevetable, IA non brevetable seule',[2,4,5]]];
+const TOT=[0,1,2].map(k=>CRI.reduce((t,c)=>t+c[2][k],0)),MAXT=CRI.length*5;
+const SERN=['Brevet seul','Label seul','Les deux ensemble'],SERI=['🛡️','🏅','🏅🛡️'],SERG=[['#35b6c4','#1d8796'],['#ff6a2f','#d9402a'],['var(--gold)','#a8741c']],RNK=TOT.map(t=>TOT.filter(x=>x>t).length+1);
+const grp=(l,v,m,c)=>{const mx=Math.max(...v);return `<div class="kg${c||''}"><div class="klo"><div class="kst" data-w="${mx/m*100}"><span>${v.map((x,k)=>x===mx?`<u style="--c:${SER[k][1]}"></u>`:'').join('')}</span></div></div><div class="kcols">${v.map((x,k)=>`<div class="kcol" style="--c:${SER[k][1]}"><em>${x}</em><i data-w="${x/m*100}"></i></div>`).join('')}</div><b>${l}</b></div>`};
+const kpiC=TOT.map((t,k)=>{const p=Math.round(t/MAXT*100);return `<div class="kc" style="--c1:${SERG[k][0]};--c2:${SERG[k][1]}"><div><span class="ki">${SERI[k]}</span><span><small>${SERN[k]}</small><b>${t} / ${MAXT}</b><small>${RNK[k]===1?'1er':RNK[k]+'e'} du classement</small></span></div><div class="pill ${p>=50?'up':'dn'}">${p} %<i>${p>=50?'↗':'↘'}</i></div></div>`}).join('');
+$('#kcmp').innerHTML=`<div class="kq">Quel score global pour chaque scénario ? (↗ au-dessus de 50 %)</div><div class="kk">${kpiC}</div><div class="kq">Comment se comparent-ils, critère par critère ?</div><div class="kl">${SER.map(x=>`<span style="--c:${x[1]}">${x[0]}</span>`).join('')}<span class="kd">meilleur score du critère</span></div><div class="kch"><div class="kax"><div style="height:2.2em"></div><div style="position:relative;height:var(--h)"><span class="ay" style="top:1.3em">5</span><span class="ay" style="top:calc(1.3em + (var(--h) - 1.3em)/2)">2,5</span><span class="ay" style="bottom:0;transform:translateY(50%)">0</span></div></div>${CRI.map(c=>grp(c[0],c[2],5)).join('')}${grp('★ Total / '+MAXT,TOT,MAXT,' tot')}</div><div class="kn">Notes sur 5 (total sur ${MAXT}) : notation indicative tirée des avantages et limites vus dans les pages précédentes, pas une statistique officielle.</div>`;
+const RK=SER.map((x,k)=>[x[0],TOT[k]]).sort((a,b)=>b[1]-a[1]);
+$('#verd').innerHTML=`<h4>★ Résultat : ${RK[0][0]}, ${RK[0][1]} / ${MAXT}</h4><ul><li>Classement : ${RK.map((r,i)=>`${i+1}. ${r[0]} (${r[1]} / ${MAXT})`).join(' · ')}.</li><li>Le label apporte l’économie (impôt, cotisations, bourse) ; le brevet protège le capteur et ses frais sont pris en charge après évaluation pour une startup labellisée.</li><li>Pour le code et l’IA, que le brevet ne protège pas seuls (art. 2) : © droit d’auteur → OTDAV.</li></ul><p>Ordre conseillé : société → label → brevet sur le capteur, et dépôt du logiciel à l’OTDAV. Si un seul choix est possible : le label.</p>`;
+function treeEnter(){const n=$$('#tree .nd3');n.forEach(e=>e.classList.remove('on'));n.forEach((e,i)=>later(()=>e.classList.add('on'),500+i*420))}
+function rankEnter(){const v=$('#verd'),R=$$('#kcmp .kg');$$('#kcmp [data-w]').forEach(e=>e.style.setProperty('--v',0));v.classList.remove('on');R.forEach((r,i)=>later(()=>$$('[data-w]',r).forEach(e=>e.style.setProperty('--v',e.dataset.w)),500+i*500));later(()=>v.classList.add('on'),500+R.length*500+400)}
+/* Moteur */
+const ENTER=[
+()=>{},
+()=>{mxEnter()},
+()=>{dash()},
+()=>{treeEnter()},
+()=>{setCt(0);rankEnter();later(()=>setCt(1),7000);later(()=>setCt(2),13000)},
+()=>{setStep(0);for(let i=1;i<STEPS.length;i++)later(()=>setStep(i),i*2800)},
+()=>{cB.forEach(b=>b.classList.remove('ok'));gauge();cB.forEach((b,i)=>later(()=>{b.classList.add('ok');gauge()},i*1100+900))},
+()=>{portalEnter()},
+()=>{setMode(0);later(()=>setTab(1),3500);later(()=>setTab(2),7000);later(()=>setTab(3),10500);later(()=>setMode(1),14000)},
+()=>{setP(0);for(let i=1;i<PAT.length;i++)later(()=>setP(i),i*2600)},
+()=>{pformEnter()},
+()=>{},
+()=>{setOt(0);later(()=>setOt(1),2200);later(()=>setOt(2),4400);later(()=>setOt(3,1),6600)},
+()=>{cityEnter()}];
+function clearT(){T.forEach(clearTimeout);T=[]}
+const ALL=[0,1,2,3,5,6,7,9,10,12,8,4,13,11],PATHOF={6:1,7:1,9:2,10:2,12:3};
+function goTo(i){const p=PATHOF[i];if(p&&ORDER!==ORD[p])setPath(p);go(i)}
+const ORD={1:[0,1,2,3,5,6,7,8,4,13,11],2:[0,1,2,3,5,9,10,8,4,13,11],3:[0,1,2,3,12,8,4,13,11]};let ORDER=ORD[1];
+function setPath(k){ORDER=ORD[k];buildNav()}
+function pick(k){setPath(k);go(5)}
+function step(d){const i=ORDER.indexOf(cur);go(ORDER[i<0?0:(i+d+ORDER.length)%ORDER.length])}
+function markNav(){$$('#dots button').forEach(d=>d.classList.toggle('on',+d.dataset.i===cur));$$('#nav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur))}
+function buildNav(){$('#dots').innerHTML=ALL.map(i=>`<button aria-label="${scenes[i].dataset.t}" title="${scenes[i].dataset.t}" data-i="${i}"></button>`).join('');$$('#dots button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
+$('#nav').innerHTML='<span class="logo">Startup Tunisie</span><div>'+ALL.map(i=>`<button data-i="${i}">${scenes[i].dataset.n||scenes[i].dataset.t}</button>`).join('')+'</div>';$$('#nav button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));markNav()}
+function go(n){cur=n;clearT();clearTimeout(A);
+scenes.forEach((s,i)=>s.classList.toggle('on',i===cur));
+$('#ttl').textContent=`${Math.max(0,ORDER.indexOf(cur))+1} / ${ORDER.length} · ${scenes[cur].dataset.t}`;
+ENTER[cur]();$('#obj').dataset.s=cur;window.glSet&&window.glSet(cur);$('#seal').textContent=['✦','◉','◈','→','⚖','§','★','⌘','%','©','¶','✓','©','⌂'][cur];markNav();lexPersona();
+const p=$('#prog');p.style.transition='none';p.style.width='0';void p.offsetWidth;
+if(auto){p.style.transition=`width ${DUR}ms linear`;p.style.width='100%';A=setTimeout(()=>step(1),DUR)}}
+function setAuto(v){auto=v;$('#play').textContent=v?'⏸ Pause':'▶ Lecture auto';go(cur)}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#play').onclick=()=>setAuto(!auto);
+$('#again').onclick=()=>{auto=true;$('#play').textContent='⏸ Pause';go(0)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* Startup City : carte du processus */
+const CL=[['Idée → Entreprise','#3fbf9b','Départ'],['Action 1 · Label Startup','#ff6a2f','Action 1'],['Action 2 · Brevet (INNORPI)','#35b6c4','Action 2'],['Action 3 · Droit d’auteur (OTDAV)','#7b6cf0','Action 3']];
+const CB=[
+[0,'Naissance de l’idée',130,224,70,[['Le point de départ','Une idée seule n’est pas protégée : trois actions la transforment.'],['Action 1','Label Startup : avantages et financement (loi n° 2018-20).'],['Actions 2 et 3','Brevet pour le capteur ; droit d’auteur pour le code et l’IA.']]],
+[0,'Entreprise',250,289,60,[['Cas 2 · Société déjà créée','Entreprise → Label → Avantages.'],['SARL ou SAS','SARL : capital min. 1 000 DT ; SAS : plus souple. Société commerciale exigée.'],['Pièces utiles','Extrait du registre, statuts, attestation CNSS : elles servent au dossier de label.']]],
+[1,'Pré-label · 6 mois',400,164,85,[['Cas 1 · Pas encore de société','Pré-label → Création de l’entreprise → Label → Avantages.'],['Condition','Capital détenu à plus de 2/3 par des personnes physiques ou des fonds.'],['Durée','6 mois, le temps de créer la société.']]],
+[1,'Label Startup',520,224,70,[['Dépôt','En ligne, du 1er au 8 du mois, 100 TND.'],['Comité','Réponse sous 30 jours ; silence après 60 jours = avis favorable.'],['Raccourci','Investisseur conventionné : label sous 3 jours.']]],
+[1,'Avantages',640,289,95,[['Nature','Avantages fiscaux, sociaux et douaniers pendant la durée du label.'],['Obligations','États financiers avant le 31 mars ; changements notifiés sous 1 mois.'],['Classement','Si un seul choix est possible : le label.']]],
+[2,'Brevet',330,394,75,[['Cas 1 · Brevet d’abord','Brevet → INNORPI → Entreprise.'],['3 critères','Nouveau, inventif, d’application industrielle (loi n° 2000-84) ; 20 ans.'],['Logiciel ou capteur','Un logiciel seul ne se brevette pas (art. 2) ; un capteur, oui.']]],
+[2,'INNORPI',450,454,60,[['Dépôt','Auprès de l’INNORPI : 167,600 TND TTC (dépôt et 1re annuité).'],['Startup labellisée','Frais pris en charge après évaluation.'],['Contrefaçon','Amende de 5 000 à 50 000 DT.']]],
+[2,'Entreprise et vie du brevet',580,419,80,[['Cas 2 · Entreprise d’abord','Entreprise → Brevet → INNORPI.'],['Exploitation','Sous 4 ans du dépôt ou 3 ans de la délivrance.'],['Annuités','Chaque année, 6 mois de grâce ; brevet délivré sans garantie de l’État.']]],
+[3,'Droit d’auteur',770,224,90,[['Cas 1 · Protéger l’œuvre','Droit d’auteur → OTDAV (loi n° 94-36).'],['Protégé','Code, interface, documentation, contenus originaux, dès la création.'],['Non protégé','L’idée et le procédé technique.']]],
+[3,'OTDAV',860,334,70,[['Dépôt facultatif','Il date la création et fait foi jusqu’à preuve du contraire.'],['Le compte','Créer un compte sur otdav.app, puis déposer le dossier.'],['Voir l’interface','La simulation du parcours d’inscription.','go']]]];
+const CS={sel:0,ok:{},open:null,path:0},PP={1:[0,1,2,3,4],2:[0,1,5,6,7],3:[0,8,9]},cyL=()=>CS.path?PP[CS.path]:[0,1,2,3,4,5,6,7,8,9],inP=i=>cyL().includes(i),cyOp=li=>{if(!CS.path)return 1;const m=CB.map((b,i)=>b[0]===li?i:-1).filter(i=>i>=0),n=m.filter(inP).length;return n===m.length?1:n?.55:.18};
+const openOtdav=()=>{setPath(3);go(12);clearT();setOt(3,1)};
+const cyCH=[165,42,222,8],cyTAG=['IDÉE','SOCIÉTÉ','PRÉ-LABEL','LABEL','AVANTAGES','BREVET','INNORPI','ANNUITÉS','AUTEUR','OTDAV'];
+const cyCP=[[-6,-1,2.2],[-3.6,-2.8,1.8],[-1,-3.8,3],[2,-2.8,2.4],[4.4,-.6,3.4],[3.7,2.2,2.6],[1,3.6,1.9],[-1.6,2.6,2.8],[-4,3.4,2.2],[-6.2,1.8,2.6]].map(p=>[p[0]*1.45,p[1]*1.45,p[2]]);
+const cyIF=[[1,'Voir la carte'],[5,'Voir l’étape Société'],[6,'Voir la page Label'],[7,'Ouvrir l’interface du portail'],[8,'Voir les avantages'],[9,'Voir la page Brevet'],[10,'Ouvrir l’interface INNORPI'],[9,'Voir la page Brevet'],[12,'Voir la page Droit d’auteur'],['otdav','Ouvrir l’interface OTDAV']];
+const cyCAM={rot:-.75,zoom:1.05,cx:0,cz:0,tr:-.75,tz:1.05,tcx:0,tcz:0},cyCW=1000,cyCK=34;let cyHT=560,cyD=1,cyR=0;
+const cyLP=CL.map((_,li)=>{const p=CB.map((b,i)=>b[0]===li?cyCP[i]:0).filter(Boolean),L=p.slice(1).map((q,k)=>Math.hypot(q[0]-p[k][0],q[1]-p[k][1]));return{p,L,T:L.reduce((a,b)=>a+b,0)}});
+const cyMN=[[-13,-1.4,'fl']];
+function cySeat(x,c,d,hd){return `<g transform="translate(${x},0)"><rect x="-11" y="-18" width="22" height="18" fill="${d}"/><rect x="-8" y="-44" width="16" height="28" rx="3" fill="${c}"/><rect x="-12" y="-23" width="9" height="6" rx="2" fill="${c}"/><rect x="3" y="-23" width="9" height="6" rx="2" fill="${c}"/><path d="M-9,-58 Q0,-67 9,-58 L10,-42 L-10,-42Z" fill="${hd}"/><rect x="-5" y="-58" width="10" height="13" rx="3" fill="${c}"/><rect x="-1" y="-45" width="2" height="5" fill="${d}"/></g>`}
+function cyMon(m){const[x,z,t]=m,k=cyCAM.zoom*cyKK()/30,a=cyPJ(x,0,z),T=`translate(${a[0]},${a[1]}) scale(${k})`,sh=r=>`<ellipse cx="0" cy="0" rx="${r}" ry="${r/6}" fill="rgba(90,60,20,.25)"/>`;let o='';
+if(/^p\d$/.test(t)){const[w,h]={p0:[64,82],p1:[52,66],p2:[40,50]}[t],fx=w*.16;o=sh(w+10)+`<polygon points="${-w},-4 0,${-h} ${fx},6" fill="#f1d28e"/><polygon points="${fx},6 0,${-h} ${w},-4" fill="#c9964a"/>`+[.2,.4,.6,.8].map(f=>`<path d="M${-w+w*f},${-4-(h-4)*f} L${fx*(1-f)},${6-(h+6)*f} L${w-w*f},${-4-(h-4)*f}" fill="none" stroke="rgba(110,70,20,.3)" stroke-width="1"/>`).join('')}
+else if(t==='sp'){o=sh(58)+`<rect x="-50" y="-28" width="64" height="28" rx="12" fill="#dcb468"/><rect x="2" y="-11" width="46" height="11" rx="5" fill="#d3a85a"/><rect x="4" y="-54" width="24" height="34" rx="7" fill="#d9ae62"/><path d="M0,-58 Q17,-74 34,-58 L36,-34 L-2,-34Z" fill="#c99a3a"/><path d="M6,-60 L4,-36 M14,-64 L12,-36 M22,-62 L20,-36 M30,-58 L28,-36" stroke="#2a5fa8" stroke-width="2"/><ellipse cx="24" cy="-48" rx="8" ry="10" fill="#e3bd76"/><circle cx="28" cy="-50" r="1.6" fill="#3a2a10"/><path d="M-30,-28 L-30,-2 M-18,-28 L-18,-2" stroke="rgba(110,70,20,.25)"/>`}
+else if(t==='ab'){o=sh(70)+`<polygon points="-64,0 -52,-82 52,-82 64,0" fill="#c4995a"/><rect x="-56" y="-90" width="112" height="9" fill="#b58849"/><rect x="-8" y="-28" width="16" height="28" rx="2" fill="#2a1f12"/><circle cx="0" cy="-42" r="5" fill="#e8b83c"/>`+cySeat(-42,'#dcc08a','#b58849','#b58849')+cySeat(-20,'#dcc08a','#b58849','#b58849')+cySeat(20,'#dcc08a','#b58849','#b58849')+cySeat(42,'#dcc08a','#b58849','#b58849')}
+else if(t==='mm'){o=sh(52)+`<rect x="-42" y="-6" width="84" height="6" fill="#a58f68"/><g transform="translate(0,-6) scale(1.2)">${cySeat(-18,'#bfa87c','#9c8760','#9c8760')}${cySeat(18,'#bfa87c','#9c8760','#9c8760')}</g>`}
+else if(t==='os'){o=sh(16)+`<rect x="-11" y="-5" width="22" height="5" fill="#b9a57f"/><rect x="-8" y="-52" width="16" height="48" rx="7" fill="#efe6d0"/><path d="M-7,-44 L7,-32 M7,-44 L-7,-32" stroke="#c9a02f" stroke-width="3"/><circle cx="0" cy="-58" r="7" fill="#262626"/><ellipse cx="0" cy="-73" rx="5" ry="10" fill="#f4efe0" stroke="#d9a93f" stroke-width="1.5"/><rect x="-2" y="-52" width="4" height="6" fill="#d9a93f"/>`}
+else if(t==='an'){o=sh(20)+`<rect x="-14" y="-10" width="28" height="10" fill="#c9a76a"/><ellipse cx="-3" cy="-28" rx="10" ry="17" fill="#0a0a0a"/><path d="M-12,-14 Q-22,-14 -20,-4" stroke="#0a0a0a" stroke-width="3" fill="none"/><ellipse cx="3" cy="-46" rx="7" ry="6.5" fill="#0a0a0a"/><polygon points="8,-48 24,-43 8,-40" fill="#0a0a0a"/><polygon points="-2,-50 0,-70 6,-50" fill="#0a0a0a"/><polygon points="4,-50 10,-67 11,-49" fill="#1a1a1a"/><ellipse cx="1" cy="-37" rx="9" ry="3" fill="#d9a93f"/><circle cx="6" cy="-48" r="1.5" fill="#e8b83c"/>`}
+else if(t==='is'){o=sh(26)+`<rect x="-12" y="-5" width="24" height="5" fill="#b9a57f"/><polygon points="-6,-52 -34,-40 -30,-18 -6,-30" fill="#d9a93f"/><polygon points="6,-52 34,-40 30,-18 6,-30" fill="#d9a93f"/><path d="M-6,-52 L-26,-34 M6,-52 L26,-34" stroke="#2a5fa8" stroke-width="2"/><rect x="-7" y="-54" width="14" height="50" rx="6" fill="#f4efe0"/><circle cx="0" cy="-61" r="6.5" fill="#8d5524"/><path d="M-9,-66 Q0,-86 9,-66" fill="none" stroke="#d9a93f" stroke-width="2.5"/><circle cx="0" cy="-74" r="4.5" fill="#c0392b" stroke="#d9a93f" stroke-width="1.2"/>`}
+else if(t==='ph'){o=sh(66)+`<rect x="-58" y="-5" width="116" height="5" fill="#b9a57f"/><rect x="-52" y="-10" width="104" height="5" fill="#c9b48a"/><polygon points="-50,-10 -46,-46 0,-46 0,-10" fill="#ecd29a"/><polygon points="0,-10 0,-46 46,-46 50,-10" fill="#cfa65e"/><rect x="-48" y="-50" width="48" height="4" fill="#e0b64a"/><rect x="0" y="-50" width="48" height="4" fill="#b98f2f"/><rect x="-48" y="-46" width="96" height="2" fill="#2a5fa8"/>${[-46,-34,-22,-10,4,16,28,40].map(q=>`<rect x="${q}" y="-56" width="6" height="6" fill="${q<0?'#ecd29a':'#cfa65e'}"/>`).join('')}<rect x="-45" y="-34" width="4" height="12" fill="#2a1f12"/><rect x="-37" y="-34" width="4" height="12" fill="#2a1f12"/><rect x="33" y="-34" width="4" height="12" fill="#2a1f12"/><rect x="41" y="-34" width="4" height="12" fill="#2a1f12"/><polygon points="-31,-10 -27,-72 -7,-72 -5,-10" fill="#f1d9a2"/><polygon points="5,-10 7,-72 27,-72 31,-10" fill="#d3ab62"/><rect x="-7" y="-72" width="14" height="30" fill="#e3c284"/><rect x="-5" y="-36" width="10" height="26" fill="#2a1f12"/><rect x="-8" y="-42" width="16" height="6" fill="#d9a93f"/><rect x="-8" y="-39" width="16" height="2" fill="#2a5fa8"/><circle cx="0" cy="-56" r="4.5" fill="#e8b83c"/><circle cx="0" cy="-56" r="1.8" fill="#c0392b"/><path d="M-5,-56 Q-9,-62 -14,-58 Q-9,-55 -5,-56Z" fill="#2a5fa8"/><path d="M5,-56 Q9,-62 14,-58 Q9,-55 5,-56Z" fill="#2a5fa8"/><path d="M-24,-62 L-24,-50 M-19,-64 L-19,-54 M-14,-62 L-14,-48 M14,-62 L14,-48 M19,-64 L19,-54 M24,-62 L24,-50" stroke="rgba(110,70,20,.45)" stroke-width="2"/><rect x="-29" y="-76" width="58" height="5" fill="#d9a93f"/><rect x="-29" y="-71" width="58" height="2" fill="#2a5fa8"/><polygon points="-10,0 -8,-6 8,-6 10,0" fill="#d8c08a"/><line x1="-17" y1="-76" x2="-17" y2="-94" stroke="#7a4b22" stroke-width="2"/><polygon points="-17,-94 -31,-90 -17,-86" fill="#e8b83c"/><line x1="17" y1="-76" x2="17" y2="-94" stroke="#7a4b22" stroke-width="2"/><polygon points="17,-94 31,-90 17,-86" fill="#2a5fa8"/>`}
+else if(t==='fl'){o=sh(10)+`<rect x="-2" y="-102" width="4" height="102" fill="#8a8a8a"/><circle cx="0" cy="-104" r="4.5" fill="#d9a93f"/><path d="M2,-98 Q16,-104 30,-98 T58,-98 L58,-66 Q44,-60 30,-66 T2,-66Z" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".7"/><path d="M2,-98 Q16,-104 30,-98 T58,-98 L58,-87.3 Q44,-81.3 30,-87.3 T2,-87.3Z" fill="#ce1126"/><path d="M2,-76.7 Q16,-70.7 30,-76.7 T58,-76.7 L58,-66 Q44,-60 30,-66 T2,-66Z" fill="#000"/><path d="M22,-84 L30,-89 L38,-84 L36,-77 L30,-80 L24,-77Z" fill="#c09300"/>`}
+else if(t==='pf'){o=sh(16)+`<g class="lgL"><rect x="-6" y="-14" width="4.5" height="14" fill="#a8693a"/><rect x="-7" y="-2" width="6" height="2.5" fill="#d9a93f"/></g><g class="lgR"><rect x="1.5" y="-14" width="4.5" height="14" fill="#a8693a"/><rect x="1" y="-2" width="6" height="2.5" fill="#d9a93f"/></g><path d="M-9,-31 L9,-31 L12,-13 L-12,-13Z" fill="#f4eedb"/><rect x="-9" y="-34" width="18" height="4" fill="#d9a93f"/><path d="M-14,-52 L-17,-28" stroke="#d9a93f" stroke-width="2.2" fill="none"/><path d="M-14,-52 Q-20,-58 -13,-60" stroke="#d9a93f" stroke-width="2.2" fill="none"/><path d="M14,-52 L17,-30" stroke="#d9a93f" stroke-width="2.2"/><rect x="-8" y="-54" width="16" height="21" rx="3" fill="#a8693a"/><path d="M-11,-54 Q0,-34 11,-54Z" fill="#d9a93f" stroke="#2a5fa8" stroke-width="1.2"/><rect x="-12.5" y="-52" width="4" height="19" rx="2" fill="#a8693a"/><rect x="8.5" y="-52" width="4" height="19" rx="2" fill="#a8693a"/><path d="M-11,-68 Q0,-79 11,-68 L12,-52 L-12,-52Z" fill="#d9a93f"/><path d="M-7,-69 L-8,-53 M-3,-72 L-4,-53 M3,-72 L4,-53 M7,-69 L8,-53" stroke="#2a5fa8" stroke-width="2"/><circle cx="0" cy="-62" r="7" fill="#a8693a"/><path d="M-4.5,-63 h3 M1.5,-63 h3" stroke="#111" stroke-width="1.2"/><circle cx="0" cy="-69" r="1.4" fill="#e8b83c"/><rect x="-1.5" y="-56" width="3" height="6" fill="#2a5fa8"/>`}
+else if(t==='qn'){o=sh(16)+`<path d="M-9,-50 L9,-50 L12,-1 L-12,-1Z" fill="#f4eedb" stroke="rgba(0,0,0,.15)" stroke-width=".6"/><rect x="-9" y="-33" width="18" height="3" fill="#d9a93f"/><path d="M-9,-50 Q0,-38 9,-50Z" fill="#d9a93f" stroke="#2a5fa8" stroke-width="1"/><rect x="-12" y="-50" width="4" height="20" rx="2" fill="#b0763f"/><rect x="8" y="-50" width="4" height="20" rx="2" fill="#b0763f"/><path d="M-9,-62 Q0,-76 9,-62 L10,-48 L-10,-48Z" fill="#0b0b0b"/><circle cx="0" cy="-59" r="7" fill="#b0763f"/><path d="M-4.5,-60 h3 M1.5,-60 h3" stroke="#111" stroke-width="1.2"/><path d="M-8,-67 Q0,-80 8,-67Z" fill="#d9a93f"/><circle cx="0" cy="-77" r="4" fill="#c0392b" stroke="#d9a93f"/>`}
+else if(t==='gd'){o=sh(14)+`<line x1="14" y1="-96" x2="14" y2="0" stroke="#7a4b22" stroke-width="2.4"/><polygon points="14,-104 11,-94 17,-94" fill="#d9a93f"/><g class="lgL"><rect x="-6" y="-14" width="4.5" height="14" fill="#a8693a"/></g><g class="lgR"><rect x="1.5" y="-14" width="4.5" height="14" fill="#a8693a"/></g><path d="M-9,-31 L9,-31 L11,-13 L-11,-13Z" fill="#f4eedb"/><rect x="-9" y="-34" width="18" height="4" fill="#2a5fa8"/><rect x="-8" y="-54" width="16" height="21" rx="3" fill="#a8693a"/><path d="M-8,-52 L8,-38 M8,-52 L-8,-38" stroke="#111" stroke-width="2"/><rect x="-12.5" y="-52" width="4" height="19" rx="2" fill="#a8693a"/><rect x="8.5" y="-54" width="4" height="12" rx="2" fill="#a8693a"/><circle cx="0" cy="-62" r="7" fill="#a8693a"/><path d="M-8,-64 Q0,-74 8,-64 L8,-58 L-8,-58Z" fill="#111"/>`}
+else{o=sh(16)+`<polygon points="-8,0 -6,-72 0,-84 0,0" fill="#d8b476"/><polygon points="0,0 0,-84 6,-72 8,0" fill="#b98f4a"/><polygon points="-6,-72 0,-84 6,-72" fill="#e8b83c"/><path d="M-3,-60 L-3,-20 M3,-56 L3,-24" stroke="rgba(90,60,20,.35)" stroke-width="1.5"/>`}
+if(m[4]){const W=m[4];o=o.replace('<g class="lgL">',`<g transform="rotate(${W.sw} -3.75 -14)">`).replace('<g class="lgR">',`<g transform="rotate(${-W.sw} 3.75 -14)">`);return `<g transform="translate(${a[0]},${a[1]}) scale(${k*W.f},${k})"><g transform="translate(0,${-W.bob}) rotate(${W.sw*.12})">${o}</g></g>`}
+return m[3]?o:`<g transform="${T}">${o}</g>`}
+let cyNow=0;
+const cyWK=[{t:'pf',a:[-11.8,5.4],b:[-11.8,-5.8],sp:.8,off:0,f:1},{t:'qn',a:[-9,-8.6],b:[8.5,-8.6],sp:.9,off:3,f:1},{t:'gd',a:[-6,-8.6],b:[10,-8.6],sp:.9,off:11,f:1},{t:'pf',a:[10,5.6],b:[10,-4.6],sp:.75,off:4,f:1},{t:'gd',a:[-7,10],b:[7,10],sp:.85,off:6,f:1},{t:'qn',a:[7,10.6],b:[-7,10.6],sp:.8,off:2,f:1}];
+function cyWP(w){const dx=w.b[0]-w.a[0],dz=w.b[1]-w.a[1],L=Math.hypot(dx,dz),ph=cyNow/1000*w.sp+w.off,s=ph%(2*L),fw=s<=L,d=fw?s:2*L-s,u=d/L,x=w.a[0]+dx*u,z=w.a[1]+dz*u,q=fw?1:-1,p0=cyPJ(x,0,z),p1=cyPJ(x+dx*q,0,z+dz*q);if(Math.abs(p1[0]-p0[0])>.5)w.f=p1[0]>p0[0]?1:-1;const sn=Math.sin(ph*5.4);return[x,z,w.t,0,{sw:sn*20,bob:Math.abs(sn)*1.8,f:w.f}]}
+const cyTR=(()=>{let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,o=[];for(let n=0;n<1200&&o.length<62;n++){const x=r()*28-14,z=r()*28-14;if(Math.hypot(x,z)>13.2||cyCP.some(p=>Math.hypot(p[0]-x,p[1]-z)<2.5)||cyMN.some(m=>Math.hypot(m[0]-x,m[1]-z)<2.3))continue;if(cyLP.some(l=>l.p.some((q,k)=>{if(!k)return 0;const a=l.p[k-1],dx=q[0]-a[0],dz=q[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<.9})))continue;o.push([x,z,o.length%3])}return o})();
+const cyKK=()=>cyCK*Math.min(1.25,cyHT/640);
+const cyPJ=(x,y,z)=>{x-=cyCAM.cx;z-=cyCAM.cz;const c=Math.cos(cyCAM.rot),s=Math.sin(cyCAM.rot),a=x*c-z*s,b=x*s+z*c,k=cyCAM.zoom*cyKK();return[cyCW/2+(a-b)*.866*k,cyHT*.6+(a+b)*.5*k-y*k*.92,a+b]};
+const cyPS=(x,y,z)=>{const p=cyPJ(x,y,z);return p[0].toFixed(1)+','+p[1].toFixed(1)};
+const cyDone=i=>CB[i][5].every((_,k)=>CS.ok[i+'-'+k]),cyCount=i=>CB[i][5].filter((_,k)=>CS.ok[i+'-'+k]).length;
+const cyBM=['ph','mm','p0','p1','p2','sp','ab','an','is','os'],cyBH={ph:94,mm:82,p0:82,p1:66,p2:50,sp:74,ab:92,an:72,is:86,os:84};
+function cyBldg(i){const b=CB[i],[x,z]=cyCP[i],li=b[0],t=cyBM[i],sel=i===CS.sel,dn=cyDone(i),k=cyCAM.zoom*cyKK()/30,pl=(r,y)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(q=>cyPS(x+q[0],y,z+q[1])).join(' ');
+let o=`<polygon points="${pl(1.35,.03)}" fill="${dn?'#7fd4a8':CL[li][1]}" stroke="rgba(40,60,60,.4)" stroke-width="1.2"/><polygon points="${pl(1.1,.05)}" fill="rgba(255,255,255,.3)"/>`+cyMon([x,z,t]);
+const g=cyPJ(x,0,z),px=g[0],py=g[1]-(cyBH[t]+26)*k;
+o+=`<circle cx="${px}" cy="${py}" r="15" fill="${sel?'#f08a24':dn?'#2f9e6f':'#3b3f9e'}" stroke="#fff" stroke-width="2"/><text class="bt" x="${px}" y="${py+5.5}">${dn?'✓':cyL().indexOf(i)+1||i+1}</text>`;
+return `<g class="bd" data-i="${i}" role="button" aria-label="Étape ${i+1} : ${b[1]}">${o}</g>`}
+function cyTree(t){const[x,z,ty]=t,k=cyCAM.zoom*cyKK()/30,a=cyPJ(x,0,z),T=`translate(${a[0]},${a[1]}) scale(${k})`;
+if(ty===1)return `<g transform="${T}"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#5f9f5a"/><rect x="-14" y="-24" width="6" height="14" rx="3" fill="#5f9f5a"/><rect x="-14" y="-12" width="14" height="5" rx="2.5" fill="#5f9f5a"/><rect x="8" y="-28" width="6" height="14" rx="3" fill="#5f9f5a"/><rect x="0" y="-16" width="14" height="5" rx="2.5" fill="#5f9f5a"/></g>`;
+if(ty===2)return `<g transform="${T}"><ellipse cx="0" cy="-4" rx="9" ry="5" fill="#bfa273"/><ellipse cx="-4" cy="-7" rx="5" ry="3" fill="#d2b78a"/></g>`;
+return `<g transform="${T}"><path d="M0 0 Q5 -20 -2 -42" stroke="#8a6234" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#4f9d5f">${[-60,-25,15,50,85].map(r=>`<ellipse cx="-2" cy="-44" rx="14" ry="3.6" transform="rotate(${r-90} -2 -42) translate(11 0)"/>`).join('')}</g><circle cx="-3" cy="-40" r="2.5" fill="#6b4a25"/></g>`}
+const cyW={x:-7.55,z:-.3,tx:-4.85,tz:.15,w:0,t0:0,say:'',f:1,ph:0,last:0,hd:.17};
+function cyWalk(dt,t){const w=cyW,dx=w.tx-w.x,dz=w.tz-w.z,d=Math.hypot(dx,dz);if(d>.06){const st=Math.min(d,dt*4);w.x+=dx/d*st;w.z+=dz/d*st;w.ph+=dt*11;{const q=(Math.atan2(dz,dx)-w.hd+9.4248)%6.2832-3.1416;w.hd+=q*Math.min(1,dt*9)}w.w=1;cyD=1}else{if(w.w){w.w=0;w.t0=t;w.say='✓ Étape '+(CS.sel+1)+' validée';cyD=1}if(w.say&&t-w.t0>1500){w.say='';cyD=1}}}
+const cyShade=(h,f)=>{const n=parseInt(h.slice(1),16);return'#'+[16,8,0].map(s=>Math.max(0,Math.min(255,Math.round(((n>>s)&255)*f))).toString(16).padStart(2,'0')).join('')};
+/* Mokhtar en 3D : primitives (boîtes, tubes, sphères) projetées avec la caméra, faces ombrées, tri en profondeur */
+function cyPerson(){const G=1.4,DB='#5b3a1e',w=cyW,k=cyCAM.zoom*cyKK()*G,C=Math.cos(w.hd),S=Math.sin(w.hd),rc=Math.cos(cyCAM.rot),rs=Math.sin(cyCAM.rot),ph=w.ph,wk=w.w,bl=wk?Math.sin(ph*2)*.03:0,L=[],f=n=>n.toFixed(1),sh=cyShade,SK='#b9763a',K='#3a2412',GD='#e0b030',BL='#2f6fa8',LN='#f6efe0',WD='#7a4e22',CT='#d19a55';
+const T=(x,y,z)=>{const p=cyPJ(w.x+(x*C-z*S)*G,y*G,w.z+(x*S+z*C)*G);return[p[0],p[1],p[2]+1.087*y*G]};
+const bx=(cx,cy,cz,sx,sy,sz,c)=>{const h=[sx/2,sy/2,sz/2],m=[cx,cy,cz];let s='';[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(n=>{const wx=n[0]*C-n[2]*S,wz=n[0]*S+n[2]*C,a=wx*rc-wz*rs,b=wx*rs+wz*rc;if(a+b+1.087*n[1]<=0)return;const ax=n[0]?0:n[1]?1:2,sg=n[0]+n[1]+n[2],u=(ax+1)%3,v=(ax+2)%3,pt=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const q=[0,0,0];q[ax]=m[ax]+sg*h[ax];q[u]=m[u]+i*h[u];q[v]=m[v]+j*h[v];const p=T(q[0],q[1],q[2]);return f(p[0])+','+f(p[1])}).join(' '),l=.62+.3*n[1]+.13*(b-a);s+=`<polygon points="${pt}" fill="${sh(c,l)}" stroke="${sh(c,.5)}" stroke-width=".6" stroke-linejoin="round"/>`});L.push([T(cx,cy,cz)[2],s])};
+const cp=(A,B,r,c)=>{const p=T(A[0],A[1],A[2]),q=T(B[0],B[1],B[2]),wd=r*2*k*.95,m=T((A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2),l=(x,y,s,wi)=>`<line x1="${f(p[0]+x)}" y1="${f(p[1]+y)}" x2="${f(q[0]+x)}" y2="${f(q[1]+y)}" stroke="${s}" stroke-width="${f(wi)}" stroke-linecap="round"/>`;L.push([m[2],l(0,0,sh(c,.55),wd+1.6)+l(0,0,c,wd)+l(-wd*.17,-wd*.17,sh(c,1.28),wd*.34)])};
+const sp=(x,y,z,r,c)=>{const p=T(x,y,z),R=r*k*.95;L.push([p[2],`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(R)}" fill="${c}" stroke="${sh(c,.5)}" stroke-width=".7"/><circle cx="${f(p[0]-R*.32)}" cy="${f(p[1]-R*.34)}" r="${f(R*.38)}" fill="${sh(c,1.3)}" opacity=".55"/>`])};
+L.push([-1e9,`<polygon points="${Array.from({length:24},(_,i)=>{const t=i/24*6.2832,p=T(Math.cos(t)*1.7,0,Math.sin(t)*1.05);return f(p[0])+','+f(p[1])}).join(' ')}" fill="rgba(30,50,45,.3)"/>`]);
+/* porteurs + brancards */
+const br=(lx,sd,i)=>{const z=sd*.74,pb=ph+(i+(sd>0?1:0))*Math.PI,s=wk?Math.sin(pb)*.2:0,l1=wk?Math.max(0,Math.cos(pb))*.09:0,l2=wk?Math.max(0,-Math.cos(pb))*.09:0,yb=.5+bl;
+cp([lx,yb,z-.07],[lx+s,l1+.03,z-.07],.05,SK);cp([lx,yb,z+.07],[lx-s,l2+.03,z+.07],.05,SK);sp(lx+s+.03,l1+.03,z-.07,.055,K);sp(lx-s+.03,l2+.03,z+.07,.055,K);
+bx(lx,yb+.05,z,.2,.3,.3,LN);bx(lx,yb+.2,z,.21,.05,.31,GD);bx(lx,yb+.43,z,.17,.4,.3,SK);
+sp(lx+.01,1.23+bl,z,.1,SK);sp(lx-.02,1.27+bl,z,.108,'#1a1a1a');
+cp([lx,1.05+bl,z-sd*.13],[lx+.12,1.12+bl,sd*.62],.04,SK);cp([lx,1.05+bl,z+sd*.13],[lx-s*.6,.8+bl,z+sd*.17],.04,SK);
+cp([lx-.45,1.12+bl,sd*.62],[lx+.45,1.12+bl,sd*.62],.03,WD)};
+[-.8,0,.8].forEach((x,i)=>[1,-1].forEach(sd=>br(x,sd,i)));
+/* plateau */
+bx(0,1.26+bl,0,2,.08,1.2,'#8b5a2b');bx(0,1.305+bl,0,1.92,.02,1.12,'#c9a227');cp([-.8,1.2+bl,-.62],[-.8,1.2+bl,.62],.03,WD);cp([.8,1.2+bl,-.62],[.8,1.2+bl,.62],.03,WD);
+const y=1.32+bl;
+/* trône et Mokhtar */
+bx(-.05,y+.05,0,.5,.1,.5,'#c0392b');bx(-.3,y+.5,0,.08,.8,.52,GD);bx(-.3,y+.92,0,.1,.06,.58,'#c9a227');
+[1,-1].forEach(s=>{cp([-.08,y+.17,s*.1],[.26,y+.19,s*.1],.065,DB);cp([.26,y+.19,s*.1],[.3,y+.03,s*.1],.055,DB);sp(.33,y+.04,s*.1,.05,K);cp([-.08,y+.76,s*.12],[-.02,y+.6,s*.15],.04,BL)});
+bx(.02,y+.17,0,.36,.1,.4,LN);bx(-.12,y+.45,0,.22,.46,.36,GD);bx(-.12,y+.24,0,.23,.04,.37,BL);bx(-.12,y+.7,0,.26,.05,.46,BL);bx(-.12,y+.73,0,.2,.03,.38,GD);
+sp(-.14,y+.9,0,.14,BL);sp(-.1,y+.86,0,.12,DB);sp(0,y+.84,0,.035,DB);sp(.02,y+.9,.055,.02,K);sp(.02,y+.9,-.055,.02,K);sp(.03,y+.97,0,.025,GD);
+bx(-.12,y+1.03,0,.16,.1,.16,'#c0392b');bx(-.12,y+1.19,0,.14,.22,.14,LN);sp(-.12,y+1.33,0,.075,LN);
+cp([-.12,y+.66,.22],[.06,y+.45,.26],.05,DB);cp([.06,y+.45,.26],[.16,y+.27,.14],.045,DB);
+cp([-.12,y+.66,-.22],[.04,y+.5,-.28],.05,DB);cp([.04,y+.5,-.28],[.18,y+.6,-.22],.045,DB);cp([.18,y+.1,-.22],[.18,y+1,-.22],.02,GD);sp(.18,y+1.02,-.22,.04,GD);cp([.18,y+.98,-.22],[.3,y+.9,-.22],.015,GD);
+/* chat sur les genoux */
+cp([.12,y+.3,.02],[.3,y+.3,.02],.06,CT);sp(.36,y+.35,.02,.055,CT);cp([.37,y+.4,-.01],[.37,y+.46,-.02],.015,CT);cp([.37,y+.4,.05],[.37,y+.46,.06],.015,CT);cp([.12,y+.3,.02],[.02,y+.38,.08],.02,CT);
+/* ce qu'il emporte : capteur AgriSense + rouleaux */
+bx(-.72,y+.12,-.38,.24,.24,.24,'#2f9e6f');bx(-.72,y+.25,-.38,.22,.02,.22,'#15324a');cp([-.72,y+.26,-.38],[-.72,y+.62,-.38],.012,K);sp(-.72,y+.64,-.38,.035,Math.sin(performance.now()/250)>0?'#ff5a4a':'#8a3028');
+cp([-.82,y+.06,.34],[-.55,y+.06,.34],.05,LN);cp([-.82,y+.06,.44],[-.55,y+.06,.44],.05,LN);cp([-.7,y+.06,.34],[-.7,y+.06,.44],.052,'#c0392b');
+/* éventails de plumes */
+const sw=wk?Math.sin(ph*2)*.1:0;[1,-1].forEach(s=>{const t0=[-.9,y+1.3,s*.6];cp([-.85,y,s*.55],t0,.015,WD);for(let j=-3;j<=3;j++){const g=j*.27+sw;cp(t0,[t0[0]+Math.sin(g)*.45,t0[1]+Math.cos(g)*.45,t0[2]],.04,j%2?'#c9a227':GD)}sp(t0[0],t0[1],t0[2],.05,BL)});
+L.sort((a,b)=>a[0]-b[0]);return`<g>${L.map(x=>x[1]).join('')}</g>`}
+function cyBubble(){const w=cyW,p=cyPJ(w.x,0,w.z),u=cyKK()*cyCAM.zoom/34*.8;let o=`<g transform="translate(${p[0]},${p[1]-152*u*1.4})"><rect x="-34" y="-11" width="68" height="21" rx="10" fill="#111" stroke="#fff" stroke-width="1.5"/><text x="0" y="4" text-anchor="middle" style="font:600 13px Jost,sans-serif;fill:#fff">Mokhtar</text></g>`;if(w.say){const tw=w.say.length*8.5+22;o+=`<g transform="translate(${p[0]},${p[1]-188*u*1.4})"><rect x="${-tw/2}" y="-15" width="${tw}" height="28" rx="14" fill="#fff" stroke="#2f9e6f" stroke-width="2"/><text x="0" y="4" text-anchor="middle" style="font:600 14px Jost,sans-serif;fill:#1b6f4b">${w.say}</text></g>`}return o}
+function cyNB(){const t=performance.now()/1000,k=cyCAM.zoom*cyKK(),o=[],f=n=>n.toFixed(1);
+[[18.7,.05,'#f4ead0',0],[20.6,-.04,'#c0392b',2.1],[17.4,.07,'#2f6fa8',4.2]].forEach(([r,w,c,ph],i)=>{const a=t*w+ph,d=.05*Math.sign(w),p=cyPJ(Math.cos(a)*r,0,Math.sin(a)*r),q=cyPJ(Math.cos(a+d)*r,0,Math.sin(a+d)*r),fl=q[0]<p[0]?-1:1,bob=Math.sin(t*2+i)*1.5;
+o.push([p[2],`<g transform="translate(${f(p[0])} ${f(p[1]+bob)}) scale(${(fl*k*.03).toFixed(3)} ${(k*.03).toFixed(3)})"><use href="#bq" style="--s:${c}"/></g>`])});
+for(let n=0;n<10;n++){const a=n*.628+.3,p=cyPJ(Math.cos(a)*22.8,0,Math.sin(a)*22.8);o.push([p[2],`<use href="#pm" transform="translate(${f(p[0])} ${f(p[1])}) scale(${(k*.03).toFixed(3)})"/>`])}
+const L=cyPJ(Math.cos(.8)*20.2,0,Math.sin(.8)*20.2);o.push([L[2],`<text class="nlb" x="${f(L[0])}" y="${f(L[1])}" style="paint-order:stroke;stroke:#1d6a8f;stroke-width:3px">Vallée du Nil</text>`]);
+return o}
+function cityDraw(){const ring=(r,y,cx=0,cz=0)=>Array.from({length:44},(_,k)=>{const t=k/44*6.2832;return cyPS(cx+Math.cos(t)*r,y,cz+Math.sin(t)*r)}).join(' ');
+let g=`<polygon points="${ring(23.4,-.25)}" fill="#dcb255"/><polygon points="${ring(22.2,-.2)}" fill="#4bb2d6"/><polygon points="${ring(19.2,-.15)}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="14 24" stroke-dashoffset="${(-performance.now()/40%38).toFixed(1)}"/><polygon points="${ring(16.6,-.15)}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="10 30" stroke-dashoffset="${(performance.now()/55%40).toFixed(1)}"/><polygon points="${ring(15.7,-.18)}" fill="#e8c46e"/><polygon points="${ring(14.6,-.7)}" fill="#c49a52"/><polygon points="${ring(14.6,0)}" fill="#f2dca6"/><polygon points="${ring(10.6,.01)}" fill="#f8e9c6"/>`;
+CL.forEach((l,li)=>{const d=cyLP[li].p.map(p=>cyPS(p[0],.03,p[1])).join(' ');g+=`<g opacity="${cyOp(li)}"><polyline points="${d}" fill="none" stroke="${l[1]}" stroke-width="${7*cyCAM.zoom}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${d}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 7" opacity=".85"/></g>`;
+if(li<3){const a=cyLP[li].p.slice(-1)[0],b=cyLP[li+1].p[0];g+=`<polyline points="${cyPS(a[0],.03,a[1])} ${cyPS(b[0],.03,b[1])}" fill="none" stroke="#9fb3b0" stroke-width="2" stroke-dasharray="3 6"/>`}});
+g+=`<polygon points="${ring(1.5,.04,cyCP[CS.sel][0],cyCP[CS.sel][1])}" fill="rgba(240,138,36,.28)" stroke="#f08a24" stroke-width="2"/>`;
+g+=CL.map((l,li)=>`<circle id="tm${li}" r="6" fill="#fff" stroke="${l[1]}" stroke-width="3"/>`).join('');
+const it=cyTR.map(t=>[cyPJ(t[0],0,t[1])[2],cyTree(t)]).concat(CB.map((_,i)=>[cyPJ(cyCP[i][0],0,cyCP[i][1])[2],inP(i)?cyBldg(i):'<g opacity=".25">'+cyBldg(i)+'</g>'])).concat(cyMN.map(m=>[cyPJ(m[0],0,m[1])[2],cyMon(m)])).concat(cyNB()).concat(cyWK.map(w=>{const m=cyWP(w);return[cyPJ(m[0],0,m[1])[2],cyMon(m)]})).sort((a,b)=>a[0]-b[0]);g+=it.map(x=>x[1]).join('')+cyPerson();
+const i=CS.sel,b=CB[i],p=cyPJ(cyCP[i][0],cyCP[i][2]+1.4,cyCP[i][1]),tx=`${b[1]}  ${cyCount(i)}/${b[5].length}`,wd=tx.length*9+58;
+g+=`<g transform="translate(${p[0]},${p[1]-34})"><rect x="${-wd/2}" y="-18" width="${wd}" height="36" rx="18" fill="#1e2533"/><circle cx="${-wd/2+20}" cy="0" r="13" fill="${CL[b[0]][1]}"/><text class="bt" x="${-wd/2+20}" y="5" style="fill:#04100f">${cyL().indexOf(i)+1}</text><text class="ch" x="${-wd/2+40}" y="6">${tx}</text></g>`;
+g+=cyBubble();$('#csvg').innerHTML=g}
+function tramUpdate(t){cyLP.forEach((l,li)=>{const e=$('#tm'+li);if(!e)return;e.setAttribute('opacity',CS.path&&cyOp(li)<.5?.15:1);let u=((t||0)/1000*.9+li*3)%(2*l.T);if(u>l.T)u=2*l.T-u;let k=0;while(k<l.L.length-1&&u>l.L[k]){u-=l.L[k];k++}const a=l.p[k],q=l.p[k+1],f=Math.min(1,u/l.L[k]),p=cyPJ(a[0]+(q[0]-a[0])*f,.35,a[1]+(q[1]-a[1])*f);e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1])})}
+function cyFit(){const w=$('.cwrap');if(!w)return;const r=w.getBoundingClientRect();if(r.width>0&&Math.abs(1000*r.height/r.width-cyHT)>1){cyHT=1000*r.height/r.width;$('#csvg').setAttribute('viewBox','0 0 1000 '+cyHT.toFixed(0));cyD=1}}
+function cityLoop(t){if(cur!==13){cyR=0;return}if(t-cyNow>40){cyNow=t;cyD=1}cyFit();{const dt=cyW.last?Math.min(.05,(t-cyW.last)/1000):0;cyW.last=t;cyWalk(dt,t)}let ch=0;[['rot','tr'],['zoom','tz'],['cx','tcx'],['cz','tcz']].forEach(([k,n])=>{const d=cyCAM[n]-cyCAM[k];if(Math.abs(d)>.002){cyCAM[k]+=d*.07;ch=1}});if(ch||cyD){cyD=0;cityDraw()}tramUpdate(t);requestAnimationFrame(cityLoop)}
+function cityStart(){if(!cyR){cyR=1;cyD=1;requestAnimationFrame(cityLoop)}}
+function cyMini(c,hu){const L=(u,v)=>`${34+36*u},${30+16*u+32*v}`,R=(u,v)=>`${70+36*u},${46-16*u+32*v}`;let w='';for(let r=0;r<3;r++)for(let q=0;q<2;q++){const u=.14+q*.4,v=.12+r*.3;w+=`<polygon points="${L(u,v)} ${L(u+.26,v)} ${L(u+.26,v+.2)} ${L(u,v+.2)}" fill="#eef9ff"/><polygon points="${R(u,v)} ${R(u+.26,v)} ${R(u+.26,v+.2)} ${R(u,v+.2)}" fill="#eef9ff" opacity=".85"/>`}
+return `<svg viewBox="0 0 140 90" aria-hidden="true"><ellipse cx="70" cy="78" rx="54" ry="9" fill="rgba(0,0,0,.2)"/><polygon points="34,30 70,46 70,78 34,62" fill="hsl(${hu} 36% 82%)"/><polygon points="70,46 106,30 106,62 70,78" fill="hsl(${hu} 36% 66%)"/><polygon points="34,30 70,14 106,30 70,46" fill="${c}"/>${w}</svg>`}
+function cyIcon(i,c){const t=cyBM[i];return `<svg viewBox="-75 -108 150 146" aria-hidden="true"><ellipse cx="0" cy="3" rx="62" ry="11" fill="${c}" stroke="rgba(40,30,10,.3)"/><ellipse cx="0" cy="3" rx="46" ry="7" fill="rgba(255,255,255,.3)"/>${cyMon([0,0,t,1])}</svg>`}
+function cityPanel(){const i=CS.sel,b=CB[i],l=CL[b[0]],n=cyCount(i),m=b[5].length;
+$('#cpan').innerHTML=`<div class="cpc" style="--c:${l[1]}"><div class="cpi">${cyIcon(i,l[1])}<span class="ctag">${cyTAG[i]}</span></div><div class="cpb"><span class="cln">${l[2]} · ${l[0]}</span><h3>${b[1]}</h3><small>Étape ${cyL().indexOf(i)+1} sur ${cyL().length} · ${n}/${m} guichet(s) validé(s)</small><div class="cbar"><i style="width:${n/m*100}%"></i></div><h4>Guichets du bâtiment</h4>`+b[5].map((g,k)=>{const key=i+'-'+k,ok=CS.ok[key],op=CS.open===key;return `<button class="cg ${ok?'ok':''}" onclick="cityG(${k})" aria-expanded="${op}"><span>${g[0]}</span><em>${ok?'✓ validé':'à faire'}</em></button>`+(op?`<div class="ca">${g[1]}</div>`:'')}).join('')+`<button class="cbtn" onclick="cityGo(${i})">${cyIF[i][1]} →</button></div></div>`}
+function cityUI(){cyD=1;{const L=cyL(),dn=L.reduce((a,k)=>a+cyCount(k),0),tt=L.reduce((a,k)=>a+CB[k][5].length,0);$('#cprog').textContent=`${dn}/${tt} guichets validés`;$$('#cpth button').forEach((b,k)=>b.classList.toggle('on',k===CS.path))}$('#cstp').innerHTML=cyL().map((i,pos)=>{const b=CB[i];return `<button class="cst ${i===CS.sel?'on':''} ${cyDone(i)?'dn':''}" style="--c:${CL[b[0]][1]}" onclick="citySel(${i},1)" aria-label="Étape ${pos+1} : ${b[1]}">${cyDone(i)?'✓':pos+1}</button>`}).join('');cityPanel()}
+function citySel(i,o,t){if(!inP(i))CS.path=0;CS.sel=i;cyW.tx=cyCP[i][0]+1.15;cyW.tz=cyCP[i][1]+1.15;cyW.say='';CS.open=o?i+'-0':null;if(t)CS.ok[i+'-0']=1;cyCAM.tcx=cyCP[i][0]*.6;cyCAM.tcz=cyCP[i][1]*.6;cyCAM.tz=1.15;if(t)cyCAM.tr=-.8+i*.2;cityUI();lexCity(i)}
+function cityG(k){const key=CS.sel+'-'+k;CS.ok[key]=1;CS.open=CS.open===key?null:key;cityUI()}
+function cityGo(i){cyIF[i][0]==='otdav'?openOtdav():goTo(cyIF[i][0])}
+function cityTour(){clearT();cyL().forEach((k,n)=>later(()=>citySel(k,1,1),n*2200+200));later(()=>{cyCAM.tz=1.05;cyCAM.tcx=0;cyCAM.tcz=0},cyL().length*2200+200)}
+function cityEnter(){citySel(0,1);cityStart();cityTour()}
+(function(){const m=$('#cty');
+m.innerHTML=`<div class="cmap"><div class="cpth" id="cpth" role="group" aria-label="Choisir un chemin"><span>Choisir un chemin :</span><button>Tout voir</button><button style="--c:#ff6a2f">① Label</button><button style="--c:#35b6c4">② Brevet</button><button style="--c:#7b6cf0">③ Droit d’auteur</button></div><div class="chint"><span>Glissez pour tourner, molette pour zoomer, touchez un bâtiment pour y entrer.</span><button class="cbtn" id="ctour">▶ Visite automatique du processus</button></div><div class="cwrap"><div class="ccl"><i></i><i></i><i></i></div><svg class="dk" id="dkb" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><g id="pyr"><polygon points="0,0 60,-72 60,0" fill="#ecc57a"/><polygon points="60,-72 120,0 60,0" fill="#c9974a"/></g><g id="obl"><polygon points="-5,0 -3.5,-72 0,-84 0,0" fill="#e2b062"/><polygon points="0,-84 3.5,-72 5,0 0,0" fill="#b98440"/></g><g id="sph"><path d="M0 0V-12Q8 -18 28 -18H60Q70 -18 70 -8V0Z" fill="#d9ad62"/><circle cx="64" cy="-26" r="9" fill="#e2b868"/><path d="M55 -28L52 -10L60 -14Z M73 -28L76 -10L68 -14Z" fill="#2f6f8f"/><rect x="66" y="-8" width="22" height="8" fill="#c4954a"/></g><g id="tmp"><rect x="0" y="-42" width="112" height="7" fill="#c4954a"/><rect x="6" y="-34" width="8" height="34" fill="#d9ad62"/><rect x="4" y="-37" width="12" height="4" fill="#c4954a"/><rect x="23" y="-34" width="8" height="34" fill="#d9ad62"/><rect x="21" y="-37" width="12" height="4" fill="#c4954a"/><rect x="40" y="-34" width="8" height="34" fill="#d9ad62"/><rect x="38" y="-37" width="12" height="4" fill="#c4954a"/><rect x="57" y="-34" width="8" height="34" fill="#d9ad62"/><rect x="55" y="-37" width="12" height="4" fill="#c4954a"/><rect x="74" y="-34" width="8" height="34" fill="#d9ad62"/><rect x="72" y="-37" width="12" height="4" fill="#c4954a"/><rect x="91" y="-34" width="8" height="34" fill="#d9ad62"/><rect x="89" y="-37" width="12" height="4" fill="#c4954a"/></g><g id="ejm"><rect width="150" height="60" y="-60" rx="8" fill="#dbb675"/><rect y="-60" width="150" height="5" fill="#b98440"/><path d="M10 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M22 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M34 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M46 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M58 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M70 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M82 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M94 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M106 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M118 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M130 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M142 -12v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M10 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M22 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M34 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M46 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M58 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M70 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M82 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M94 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M106 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M118 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M130 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M142 -29v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M10 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M22 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M34 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M46 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M58 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M70 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M82 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M94 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M106 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M118 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M130 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/><path d="M142 -46v-8a3 4 0 0 1 6 0v8z" fill="#8a6428"/></g><g id="pm"><path d="M0 0Q3 -22 0 -42" stroke="#7a5230" stroke-width="3" fill="none"/><path d="M0 -42Q-16 -50 -26 -38M0 -42Q-10 -58 -22 -56M0 -42Q10 -58 22 -56M0 -42Q16 -50 26 -38" stroke="#3f8f4f" stroke-width="4" fill="none" stroke-linecap="round"/></g><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dba45c"/><stop offset=".55" stop-color="#a8692c"/><stop offset="1" stop-color="#6b3f1a"/></linearGradient>
+<linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8dc82"/><stop offset="1" stop-color="#c8962f"/></linearGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<g id="bq">
+<ellipse cx="0" cy="6" rx="58" ry="6" fill="#06304a" opacity=".35"/>
+<path d="M-50 -24 Q-60 -34 -55 -48 L-50 -43 Q-50 -34 -46 -28Z" fill="#c98a45"/><circle cx="-55" cy="-49" r="3" fill="#f1c75b"/>
+<path d="M-62 14L-48 -30" stroke="#6b4423" stroke-width="3"/><path d="M-66 10l8 8-4 3-6-6z" fill="#8b5a2b"/>
+<path d="M-50 -24L-46 -4Q0 12 36 0Q54 -14 50 -46Q49 -62 42 -74Q34 -44 10 -29Q-20 -22 -50 -24Z" fill="url(#hg)"/>
+<path d="M-50 -24Q-20 -22 10 -29Q34 -44 42 -74L39 -70Q30 -40 8 -33Q-20 -27 -49 -29Z" fill="#ebc27a"/>
+<path d="M-48 -23Q-20 -21 10 -28Q34 -43 42 -72" stroke="#2aa6a0" stroke-width="3" fill="none"/>
+<path d="M-47 -14Q0 -3 40 -14M-44 -7Q0 5 38 -6" stroke="#f1c75b" stroke-width="2" fill="none"/>
+<path d="M-40 -18Q0 -8 40 -18" stroke="#5a3416" stroke-width="1" stroke-dasharray="3 3" fill="none" opacity=".55"/>
+<path d="M38 -76Q33 -89 42 -92Q51 -89 46 -76Z" fill="#f1c75b" stroke="#b98440"/><circle cx="42" cy="-85" r="2.4" fill="#2f6fa8"/>
+<polygon points="-14,-24 -6,-28 -6,-54 -14,-50" fill="#b8782d"/>
+<rect x="-44" y="-50" width="30" height="26" fill="url(#cg)" stroke="#b98440"/>
+<polygon points="-47,-50 -14,-50 -6,-55 -39,-55" fill="#f0cb62"/><rect x="-44" y="-48" width="30" height="4" fill="#2f6fa8"/><path d="M-43 -46h28" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="-34" y="-40" width="10" height="16" fill="#5a3416"/><rect x="-40" y="-62" width="20" height="7" fill="#d9a343" stroke="#b98440"/><path d="M-37 -58q7 -5 14 0" stroke="#2f6fa8" stroke-width="2" fill="none"/>
+<path d="M-4 -24Q14 -29 30 -42" stroke="#8b5a2b" stroke-width="7" stroke-dasharray="2 3.5" fill="none"/><path d="M-4 -31Q14 -36 30 -49" stroke="#6b4423" stroke-width="2" fill="none"/>
+<line x1="12" y1="-30" x2="12" y2="-90" stroke="#5a3a1a" stroke-width="3"/><line x1="-14" y1="-86" x2="38" y2="-86" stroke="#5a3a1a" stroke-width="2.5"/>
+<path d="M-12 -86H36Q41 -64 34 -44H-8Q-15 -64 -12 -86Z" fill="var(--s,#f4ead0)" stroke="#caa86a"/><path d="M-12 -86H36Q41 -64 34 -44H-8Q-15 -64 -12 -86Z" fill="url(#sg)"/>
+<path d="M2 -85V-45M14 -85V-45M26 -85V-45" stroke="#caa86a" stroke-width="1" opacity=".6"/>
+<path d="M12 -90L42 -76M12 -90L-50 -26" stroke="#5a3a1a" stroke-width="1.2" fill="none"/>
+<path d="M-30 -22L-39 12M-14 -20L-22 14M4 -22L-4 14M22 -26L14 12" stroke="#7a4a1f" stroke-width="2"/><path d="M-43 10l7 3-2 4-7-3zM-26 12l7 3-2 4-7-3zM-8 12l7 3-2 4-7-3zM10 10l7 3-2 4-7-3z" fill="#8b5a2b"/>
+<path d="M-50 4Q0 15 50 2" stroke="#fff" stroke-width="2.5" opacity=".55" fill="none"/><path d="M40 2q10 -3 14 -10" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>
+</g></defs><g opacity=".55"><use href="#pyr" transform="translate(30 200)"/><use href="#pyr" transform="translate(120 200) scale(.8)"/><use href="#pyr" transform="translate(200 200) scale(.55)"/></g><use href="#sph" transform="translate(170 205) scale(.7)"/><use href="#obl" transform="translate(430 205)"/><use href="#obl" transform="translate(455 205) scale(.7)"/><use href="#tmp" transform="translate(520 205)"/><use href="#ejm" transform="translate(760 205)"/><g class="dl"><text x="30" y="222">Pyramides de Gizeh</text><text x="400" y="222">Karnak</text><text x="770" y="222">Colisée d’El Jem</text></g></svg><svg id="csvg" viewBox="0 0 1000 560" tabindex="0" role="application" aria-label="Loi Land : dix bâtiments reliés par quatre lignes de tram. Flèches gauche et droite pour changer d’étape."></svg><div class="czm"><button id="czi" aria-label="Zoom avant">+</button><button id="czo" aria-label="Zoom arrière">−</button><button id="crl" aria-label="Tourner à gauche">⟲</button><button id="crr" aria-label="Tourner à droite">⟳</button></div></div><div class="cstp" id="cstp"></div><div class="cfoot"><span><b>Loi Land</b> · idée → 3 actions · 10 étapes · 4 lignes de tram</span><span id="cprog"></span><button id="creset">↺ Recommencer</button></div><div class="cleg">${CL.map(l=>`<span><i style="background:${l[1]}"></i>${l[2]} · ${l[0]}</span>`).join('')}</div></div><aside class="cpan" id="cpan"></aside>`;
+const sv=$('#csvg');let dr=null;
+sv.addEventListener('pointerdown',e=>{clearT();const b=e.target.closest('.bd');dr={x:e.clientX,r:cyCAM.tr,b:b?+b.dataset.i:-1,m:0};sv.setPointerCapture(e.pointerId)});
+sv.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.abs(dx)>4)dr.m=1;if(dr.m){cyCAM.tr=cyCAM.rot=dr.r+dx*.008;cyD=1}});
+sv.addEventListener('pointerup',()=>{if(dr&&!dr.m&&dr.b>=0)citySel(dr.b,1);dr=null});
+sv.addEventListener('pointercancel',()=>{dr=null});
+sv.addEventListener('wheel',e=>{e.preventDefault();cyCAM.tz=Math.min(2.3,Math.max(.7,cyCAM.tz*(1-e.deltaY*.0012)))},{passive:false});
+sv.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();e.stopPropagation();clearT();{const L=cyL(),n=L.indexOf(CS.sel);citySel(L[(n+k+L.length)%L.length],1)}}});
+$('#ctour').onclick=cityTour;
+function cityPath(k){clearT();CS.path=k;const L=cyL();citySel(L[0],1);cyCAM.tcx=L.reduce((a,j)=>a+cyCP[j][0],0)/L.length*.6;cyCAM.tcz=L.reduce((a,j)=>a+cyCP[j][1],0)/L.length*.6;cyCAM.tz=1.05}
+$$('#cpth button').forEach((b,k)=>b.onclick=()=>cityPath(k));
+$('#czi').onclick=()=>{clearT();cyCAM.tz=Math.min(2.3,cyCAM.tz*1.2)};$('#czo').onclick=()=>{clearT();cyCAM.tz=Math.max(.7,cyCAM.tz/1.2)};
+$('#crl').onclick=()=>{clearT();cyCAM.tr-=.35};$('#crr').onclick=()=>{clearT();cyCAM.tr+=.35};
+$('#creset').onclick=()=>{clearT();CS.ok={};CS.open=null;CS.path=0;CS.sel=0;cyW.x=-7.55;cyW.z=-.3;cyW.say='';cyW.tx=cyCP[0][0]+1.15;cyW.tz=cyCP[0][1]+1.15;Object.assign(cyCAM,{tr:-.75,tz:1,tcx:0,tcz:0});cityUI()};
+cityUI();cityDraw();tramUpdate(0)})();
+
+/* Mokhtar : assistant */
+const LXQ=[['Où en êtes-vous ?',[['Idée seulement','idee'],['Société déjà créée','soc']],'stage'],['Que voulez-vous protéger ?',[['Un logiciel ou une IA','log'],['Un dispositif matériel (capteur)','mat'],['Un contenu ou une interface','cont']],'what'],['Quelle est votre priorité ?',[['Avantages et financement','av'],['Protéger l’invention','inv'],['Protéger vite et simplement','vite']],'prio']];
+let LXS={q:-1,a:{}};
+const lexNav=t=>t==='otdav'?openOtdav():goTo(t);
+function lexSay(h,u){const d=document.createElement('div');d.className='lm'+(u?' u':'');if(u)d.textContent=h;else d.innerHTML=h;$('#lexm').appendChild(d);$('#lexm').scrollTop=1e5}
+function lexChips(l){const c=$('#lexc');c.innerHTML='';l.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{f()};c.appendChild(b)})}
+function lexHome(){lexChips([['Quelle est ma meilleure solution ?',lexStart],['Combien ça coûte ?',()=>lexAsk('Combien ça coûte ?')],['Label, brevet ou droit d’auteur ?',()=>lexAsk('Label, brevet ou droit d’auteur ?')],['Quels délais ?',()=>lexAsk('Quels délais ?')]])}
+function lexStart(){LXS={q:0,a:{}};lexSay('Quelle est ma meilleure solution ?',1);lexQ()}
+function lexQ(){const q=LXQ[LXS.q];lexSay(q[0]);lexChips(q[1].map(([t,v])=>[t,()=>{lexSay(t,1);LXS.a[q[2]]=v;LXS.q++;LXS.q<LXQ.length?lexQ():lexSolve()}]))}
+function lexSolve(){const a=LXS.a,soc=a.stage==='soc',mat=a.what==='mat';
+const I={label:soc?'<b>Label</b> : déposez la demande (du 1er au 8 du mois, 100 TND, réponse sous 30 jours).':'<b>Label</b> : demandez d’abord un pré-label de 6 mois, puis créez la société (SARL ou SAS).',
+brevet:mat?'<b>Brevet INNORPI</b> sur le dispositif : nouveau, inventif, d’application industrielle, 20 ans. 167,600 TND TTC (dépôt et 1re annuité), pris en charge si la startup est labellisée, après évaluation.':'<b>Pas de brevet</b> pour un logiciel seul (art. 2) : le code et l’IA relèvent du droit d’auteur.',
+auteur:'<b>Droit d’auteur</b> : la protection naît dès la création'+(mat?' (documentation, interface)':' du code et des contenus')+'. Le dépôt à l’OTDAV est facultatif, mais date la création et fait foi jusqu’à preuve du contraire.'};
+let head,o;
+if(a.prio==='av'){head='le label Startup';o=['label','brevet','auteur']}
+else if(a.prio==='inv'){head=mat?'le brevet sur votre dispositif':'le droit d’auteur (un logiciel seul ne se brevette pas)';o=mat?['brevet','label','auteur']:['auteur','label','brevet']}
+else{head='le droit d’auteur, simple et rapide';o=['auteur','label','brevet']}
+const go=[['Voir le label',6],['Voir le brevet',9],['Ouvrir l’interface OTDAV','otdav']];
+lexSay(`<b>Votre meilleure solution : ${head}.</b><ol>${o.map(k=>`<li>${I[k]}</li>`).join('')}</ol><small>Ordre conseillé dans la présentation : société, label, puis brevet sur le capteur, et dépôt du logiciel à l’OTDAV. Aide pédagogique : vérifiez auprès des organismes officiels.</small>`);
+lexChips(go.map(([t,v])=>[t,()=>lexNav(v)]).concat([['Refaire le test',lexStart]]))}
+const LXA=[
+[/meilleur|conseil|solution|que choisir|aide|orient/,null],
+[/co[uû]t|prix|frais|tarif|payer|combien ça/,'💶 <b>Label</b> : 100 TND de frais de dépôt. <b>Brevet</b> : 167,600 TND TTC (dépôt et 1re annuité), pris en charge pour une startup labellisée après évaluation. <b>Droit d’auteur</b> : dépôt facultatif, sans tarif dans cette présentation.',[['Voir le brevet',9]]],
+[/d[ée]lai|dur[ée]e|temps|jours|\bans\b/,'⏱️ <b>Label</b> : réponse sous 30 jours, silence après 60 jours = avis favorable ; avec un investisseur conventionné, sous 3 jours ; pré-label de 6 mois. <b>Brevet</b> : 20 ans, exploitation sous 4 ans du dépôt ou 3 ans de la délivrance.',[['Voir le label',6]]],
+[/logiciel|\bcode\b|\bia\b|application|appli/,'💻 Un logiciel seul ne se brevette pas (art. 2). Le code et l’IA se protègent par le <b>droit d’auteur</b> (OTDAV), dès la création.',[['Ouvrir l’interface OTDAV','otdav']]],
+[/capteur|mat[ée]riel|dispositif/,'📡 Un dispositif matériel nouveau et inventif peut être <b>breveté</b> auprès de l’INNORPI (loi n° 2000-84), pour 20 ans.',[['Voir le brevet',9]]],
+[/label|startup act|pr[ée]-?label/,'🏅 Le <b>label Startup</b> (loi 2018-20) demande une société commerciale. Dépôt du 1er au 8 du mois, 100 TND. Avantages fiscaux, sociaux et douaniers. C’est la voie la plus complète pour AgriSense.',[['Voir le label',6],['Simuler la demande',7]]],
+[/brevet|innorpi|invention/,'🛡️ Le <b>brevet</b> protège une invention nouvelle, inventive et d’application industrielle pendant 20 ans. Dépôt à l’INNORPI ; brevet délivré sans garantie de l’État (art. 35).',[['Voir le brevet',9],['Simuler le dépôt',10]]],
+[/auteur|otdav|œuvre|oeuvre/,'🎼 Le <b>droit d’auteur</b> naît dès la création de l’œuvre originale (loi n° 94-36). Le dépôt à l’OTDAV est facultatif : il date la création. Il ne protège ni l’idée ni le procédé technique.',[['Ouvrir l’interface OTDAV','otdav']]],
+[/soci[ée]t[ée]|sarl|\bsas\b|\brne\b|statut/,'🏢 La <b>SARL</b> est la plus courante (capital minimum 1 000 DT) ; la <b>SAS</b> est plus souple, appréciée des investisseurs. Le Startup Act exige une société commerciale.',[['Voir les étapes',5]]],
+[/avantage|fiscal|cnss|douane/,'💰 Le label donne des avantages fiscaux, sociaux et douaniers, sous conditions et pendant sa durée. Confirmez durées et conditions auprès de Startup Tunisia.',[['Voir les avantages',8]]],
+[/[ée]ligib|condition|crit[èe]re/,'✅ Le label compte 5 conditions ; la taille regroupe trois plafonds (effectif, bilan, chiffre d’affaires). Objectifs : 10 salariés et 300 000 DT à 3 ans.',[['Tester mon éligibilité',6]]],
+[/retrait|perdre|sanction/,'⚠️ Retrait du label : avertissement (1 mois), questionnaire (15 jours), avis du comité, puis décision du ministre.',[]],
+[/id[ée]e/,'💡 Une idée seule n’est pas protégée. Elle le devient en prenant forme : œuvre (droit d’auteur), invention matérielle (brevet) ou projet porté par une société (label).',[['Voir la carte',13]]],
+[/bonjour|salut|salam|merci|hello/,'Avec plaisir ! Voulez-vous que je cherche votre meilleure solution ?',[]]];
+function lexAsk(txt){txt=txt.trim();if(!txt)return;lexSay(txt.replace(/</g,'&lt;'),1);const s=txt.toLowerCase();
+if(/^label, brevet/.test(s)){lexSay('🏅 <b>Label</b> : avantages et financement (il faut une société). 🛡️ <b>Brevet</b> : une invention matérielle, 20 ans. 🎼 <b>Droit d’auteur</b> : le code, l’interface et les contenus, dès la création. Les trois se complètent.');lexChips([['Quelle est ma meilleure solution ?',lexStart],['Voir la comparaison',4]].map(([t,v])=>[t,typeof v==='function'?v:()=>lexNav(v)]));return}
+const r=LXA.find(x=>x[0].test(s));
+if(!r){lexSay('Je réponds sur le label, le brevet, le droit d’auteur, la société, les coûts et les délais. Voulez-vous que je cherche votre meilleure solution ?');lexChips([['Oui, quelle est ma meilleure solution ?',lexStart],['Combien ça coûte ?',()=>lexAsk('Combien ça coûte ?')]]);return}
+if(!r[1]){lexStart();return}
+lexSay(r[1]);lexChips((r[2]||[]).map(([t,v])=>[t,()=>lexNav(v)]).concat([['Ma meilleure solution',lexStart]]))}
+let LXL=-1;const ORX=['première','deuxième','troisième','quatrième','cinquième','sixième','septième','huitième','neuvième','dixième'],capx=t=>t[0].toUpperCase()+t.slice(1);
+function lexStep(i){LXL=i;const b=CB[i];$('#lexm').innerHTML='';lexSay(`📍 <b>Mokhtar est à la ${ORX[cyL().indexOf(i)]} étape</b> sur ${cyL().length} : <b>${b[1]}</b> <small>(${CL[b[0]][2]})</small><div style="margin-top:.5em">${b[5].map((g,k)=>`<div style="margin:.3em 0"><b>${capx(ORX[k])} action · ${g[0]}</b><br>${g[1]}</div>`).join('')}</div>`);
+{const L=cyL(),n=L.indexOf(i);lexChips([].concat(n>0?[['◀ Étape précédente',()=>citySel(L[n-1],1)]]:[],n<L.length-1?[['Étape suivante ▶',()=>citySel(L[n+1],1)]]:[['↺ Recommencer le parcours',()=>citySel(L[0],1)]],[['▶ Visite automatique',cityTour]]))}}
+function lexCity(i){if(cur===13&&!$('#lexp').hidden)lexStep(i)}
+let LXP='';
+function lexPersona(){const m=cur===13,p=m?'m':'l';if(p!==LXP){LXP=p;const n='Maître Lex';$('#lexfab').textContent='💬 '+n;$('#lexp').setAttribute('aria-label','Assistant '+n);$('#lexp header b').textContent=n;$('#lexp header small').textContent='La meilleure solution pour vous';$('#lexm').innerHTML='';$('#lexc').innerHTML='';LXL=-1;if(!m){lexSay('Bonjour, je suis <b>Maître Lex</b>. Je vous aide à choisir : label, brevet ou droit d’auteur. Répondez à 3 questions et je vous donne la meilleure solution.');lexHome()}}
+if(m&&!$('#lexp').hidden&&LXL!==CS.sel)lexStep(CS.sel)}
+function lexOpen(o){const p=$('#lexp');p.hidden=!o;$('#lexfab').setAttribute('aria-expanded',o);if(o){auto=false;clearTimeout(A);$('#play').textContent='▶ Lecture auto';lexPersona();$('#lexi').focus()}}
+$('#lexfab').onclick=()=>lexOpen($('#lexp').hidden);$('#lexx').onclick=()=>lexOpen(false);
+$('#lexi').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){lexAsk($('#lexi').value);$('#lexi').value=''}});
+$('#lexs').onclick=()=>{lexAsk($('#lexi').value);$('#lexi').value=''};
+
+buildNav();
+(function(){const M={'Pré-label':6,'Création de l’entreprise':5,'Entreprise':5,'Label Startup':6,'Avantages':8,'Brevet':9,'INNORPI':10,'Droit d’auteur':12,'OTDAV':12};
+$$('#tree .ln3').forEach((ln,k)=>$$('.nd3',ln).forEach(n=>{const t=n.textContent.replace(/^\S+\s/,'').trim(),key=Object.keys(M).find(x=>t.startsWith(x));if(!key)return;
+n.classList.add('lk');n.setAttribute('role','button');n.tabIndex=0;n.title='Ouvrir la page : '+t;n.insertAdjacentHTML('beforeend','<span class="go">↗</span>');
+const f=()=>{setPath(k+1);go(M[key]);if(key==='OTDAV'){clearT();setOt(3,1)}};n.onclick=f;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}))})();
+$('#stage').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),o=$('#obj');o.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);o.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)});
+(function(){
+if(!window.THREE||!window.gsap)return;
+const cv=$('#gl');let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=THREE.sRGBEncoding;R.setClearColor(0x000000,0);
+const stage=$('#stage'),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1.6,1,300),DIST=58,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+cam.position.set(0,9,DIST);cam.lookAt(0,6.5,0);
+scene.add(new THREE.HemisphereLight(0xcdeee6,0x0b2a26,1));
+const dl=new THREE.DirectionalLight(0xffffff,1.15);dl.position.set(-20,32,26);scene.add(dl);
+const pl=new THREE.PointLight(0x4ee0c1,1.3,130);pl.position.set(28,10,16);scene.add(pl);
+const gl2=new THREE.PointLight(0xd9b872,1.2,110);gl2.position.set(-26,20,12);scene.add(gl2);
+const M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+const T=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const o={t,up(tm){f(x,w,h,tm,o);t.needsUpdate=true}};o.up(0);return o};
+const G=new THREE.Group();scene.add(G);
+/* Ombre au sol */
+const sh=T(256,256,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+const shm=new THREE.Mesh(new THREE.PlaneGeometry(44,28),new THREE.MeshBasicMaterial({map:sh.t,transparent:true,depthWrite:false}));shm.rotation.x=-Math.PI/2;shm.position.y=-1.4;G.add(shm);
+/* Ordinateur portable */
+const lap=new THREE.Group();G.add(lap);
+const base=new THREE.Mesh(new THREE.BoxGeometry(20,.7,13),M(0xc9d0cd,.7,.32));lap.add(base);
+const kb=T(512,256,(x,w,h)=>{x.fillStyle='#1d2724';x.fillRect(0,0,w,h);for(let r=0;r<5;r++)for(let c=0;c<(r===4?1:14);c++){const kw=r===4?w*.5:w/14-4,X=r===4?w*.25:c*(w/14)+2,Y=10+r*(h-20)/5;x.fillStyle='#303d39';rr(x,X,Y,kw,(h-20)/5-5,5);x.fill();x.fillStyle='rgba(255,255,255,.08)';x.fillRect(X+3,Y+2,kw-6,2)}});
+const kbm=new THREE.Mesh(new THREE.PlaneGeometry(17,8.2),new THREE.MeshStandardMaterial({map:kb.t,roughness:.6,metalness:.2}));kbm.rotation.x=-Math.PI/2;kbm.position.set(0,.36,-1.4);lap.add(kbm);
+const tp=new THREE.Mesh(new THREE.PlaneGeometry(6,3.4),M(0xb7c0bc,.6,.4));tp.rotation.x=-Math.PI/2;tp.position.set(0,.37,4.6);lap.add(tp);
+const scr=new THREE.Group();scr.position.set(0,.35,-6.2);scr.rotation.x=-.2;lap.add(scr);
+const bez=new THREE.Mesh(new THREE.BoxGeometry(20,12.8,.5),M(0x151d1b,.5,.4));bez.position.y=6.4;scr.add(bez);
+const dash=T(1024,640,(x,w,h,t)=>{
+x.fillStyle='#f4f7f5';x.fillRect(0,0,w,h);x.fillStyle='#0f3b31';x.fillRect(0,0,w*.15,h);
+x.fillStyle='#f3e3b8';x.font='600 '+h*.07+'px Georgia,serif';x.fillText('◈ Agri',w*.02,h*.1);
+x.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<5;i++){rr(x,w*.025,h*(.2+i*.09),w*.1,h*.03,4);x.fill()}
+x.fillStyle='#17302a';x.font='600 '+h*.05+'px Jost,sans-serif';x.fillText('Domaine Les Oliviers',w*.18,h*.09);
+[['Humidité du sol','37 %'],['Eau économisée','−31 %'],['Capteurs actifs','128'],['Irrigation','06:30']].forEach((q,i)=>{const X=w*(.18+i*.205);x.fillStyle='#fff';rr(x,X,h*.14,w*.19,h*.17,8);x.fill();x.strokeStyle='#dfe8e4';x.lineWidth=2;x.stroke();x.fillStyle='#5b6f68';x.font=h*.032+'px Jost,sans-serif';x.fillText(q[0],X+10,h*.19);x.fillStyle='#17302a';x.font='500 '+h*.075+'px Jost,sans-serif';x.fillText(q[1],X+10,h*.28)});
+x.fillStyle='#fff';rr(x,w*.18,h*.35,w*.5,h*.34,8);x.fill();x.strokeStyle='#dfe8e4';x.stroke();
+const p=Math.min(1,(t%7)/4),N=60;x.strokeStyle='#1f8a5b';x.lineWidth=h*.012;x.lineJoin='round';x.beginPath();
+for(let i=0;i<=N*p;i++){const u=i/N,X=w*(.2+u*.46),Y=h*(.55-Math.sin(u*6.2+1)*.07-Math.sin(u*13)*.025-u*.03);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+x.setLineDash([8,6]);x.strokeStyle='#e5655a';x.lineWidth=2;x.beginPath();x.moveTo(w*.2,h*.63);x.lineTo(w*.66,h*.63);x.stroke();x.setLineDash([]);
+x.fillStyle='#fff';rr(x,w*.7,h*.35,w*.27,h*.34,8);x.fill();x.strokeStyle='#dfe8e4';x.stroke();
+[['Nord','38 %','#1b6e48'],['Sud','24 %','#a4530f'],['Est','51 %','#1b6e48'],['Ouest','33 %','#7c6200']].forEach((q,i)=>{x.fillStyle='#17302a';x.font=h*.04+'px Jost,sans-serif';x.fillText(q[0]+' · '+q[1],w*.72,h*(.43+i*.06));x.fillStyle=q[2];x.beginPath();x.arc(w*.95,h*(.42+i*.06),h*.012,0,7);x.fill()});
+x.fillStyle='#0f3b31';rr(x,w*.18,h*.74,w*.79,h*.17,8);x.fill();x.fillStyle='#fff';x.font=h*.04+'px Jost,sans-serif';x.fillText('Irriguer la parcelle Sud demain à 06:30 pendant 18 min',w*.2,h*.84)});
+const dm=new THREE.Mesh(new THREE.PlaneGeometry(19,11.8),new THREE.MeshBasicMaterial({map:dash.t,toneMapped:false}));dm.position.set(0,6.4,.27);scr.add(dm);
+const bk=T(256,160,(x,w,h)=>{x.fillStyle='#c9d0cd';x.fillRect(0,0,w,h);x.fillStyle='#4a5a55';x.font='600 30px Georgia,serif';x.textAlign='center';x.fillText('AgriSense',w/2,h/2+10)});
+const bkm=new THREE.Mesh(new THREE.PlaneGeometry(20,12.8),new THREE.MeshStandardMaterial({map:bk.t,metalness:.6,roughness:.35}));bkm.position.set(0,6.4,-.27);bkm.rotation.y=Math.PI;scr.add(bkm);
+/* Téléphone */
+const ph=new THREE.Group();ph.position.set(14.5,3,4.5);ph.rotation.y=-.3;G.add(ph);
+ph.add(new THREE.Mesh(new THREE.BoxGeometry(5.6,10.8,.55),M(0x1c2623,.6,.35)));
+const pt=T(256,512,(x,w,h,t)=>{x.fillStyle='#f4f7f5';x.fillRect(0,0,w,h);x.fillStyle='#17302a';x.font='600 34px Georgia,serif';x.textAlign='center';x.fillText('AgriSense',w/2,60);x.lineWidth=22;x.strokeStyle='#dfe8e4';x.beginPath();x.arc(w/2,200,70,0,7);x.stroke();x.strokeStyle='#1f8a5b';x.lineCap='round';x.beginPath();x.arc(w/2,200,70,-Math.PI/2,-Math.PI/2+Math.PI*2*.37);x.stroke();x.fillStyle='#17302a';x.font='500 44px Jost,sans-serif';x.fillText('37 %',w/2,214);x.fillStyle='#fde8d6';rr(x,w/2-90,310,180,44,22);x.fill();x.fillStyle='#a4530f';x.font='28px Jost,sans-serif';x.fillText('Sud : irriguer',w/2,340);x.fillStyle='#0f3b31';rr(x,w/2-80,392,160,52,12);x.fill();x.fillStyle='#f3e3b8';x.font='500 28px Jost,sans-serif';x.fillText('Planifier',w/2,427)});
+const pm=new THREE.Mesh(new THREE.PlaneGeometry(5.1,10.2),new THREE.MeshBasicMaterial({map:pt.t,toneMapped:false}));pm.position.z=.29;ph.add(pm);
+/* Sceau doré : change de symbole à chaque scène */
+const GLY=['✦','◉','◈','→','⚖','§','★','⌘','%','©','¶','✓','©'];let gi=0;
+const seal=new THREE.Group();seal.position.set(0,17.5,1);G.add(seal);
+const gold=new THREE.MeshStandardMaterial({color:0xd9b872,metalness:.95,roughness:.28});
+const coin=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,.5,56),gold);coin.rotation.x=Math.PI/2;seal.add(coin);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.28,16,56),gold);seal.add(ring);
+const st=T(256,256,(x,w,h)=>{const g=x.createRadialGradient(w*.4,h*.35,10,w/2,h/2,w/2);g.addColorStop(0,'#fff4cf');g.addColorStop(.5,'#e0be72');g.addColorStop(1,'#9d7a2c');x.fillStyle=g;x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();x.fillStyle='#4a3406';x.font='600 130px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(GLY[gi],w/2,h/2+8)});
+const face=new THREE.Mesh(new THREE.CircleGeometry(2.9,48),new THREE.MeshBasicMaterial({map:st.t,toneMapped:false}));face.position.z=.27;seal.add(face);
+/* Cartes flottantes */
+const card=(a,b,gd)=>T(512,170,(x,w,h)=>{x.clearRect(0,0,w,h);x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=26;x.shadowOffsetY=8;x.fillStyle=gd?'#e3c27a':'rgba(255,255,255,.96)';rr(x,20,12,w-40,h-42,22);x.fill();x.shadowColor='transparent';x.fillStyle=gd?'#2a1d02':'#17302a';x.font='500 30px Jost,sans-serif';x.fillText(a,46,64);x.font='600 40px Jost,sans-serif';x.fillText(b,46,114)});
+const CP=[[-17,4,5],[-17,9.5,5],[15.5,15,4],[-17,9.5,5],[-17,4,5]],CT=[['Eau économisée','−31 %'],['Société immatriculée','Registre · CNSS'],['Label Startup','Accordé'],['Brevet INNORPI','20 ans de protection'],['Avantages','IS exonéré · Compte devises']];
+const cards=CT.map((c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(8,2.65),new THREE.MeshBasicMaterial({map:card(c[0],c[1],i===2).t,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));m.position.set(...CP[i]);G.add(m);return m});
+/* Particules */
+const N=240,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*80;pos[i*3+1]=Math.random()*40-4;pos[i*3+2]=(Math.random()-.5)*40}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf3e3b8,size:.32,transparent:true,opacity:.55,depthWrite:false}));scene.add(pts);
+/* Poses par scène */
+const VIS={0:[1,3],2:[1],5:[2],6:[3,1],7:[3],8:[5],9:[4],10:[4],11:[3,1]};
+const S=[{x:1,ry:-.42,s:.92,o:1},{x:0,ry:-.5,s:1.1,o:.12},{x:0,ry:-.6,s:1.1,o:.4},{x:0,ry:-.3,s:1.1,o:.12},{x:0,ry:-.2,s:1.1,o:.12},{x:0,ry:-.14,s:1.1,o:.4},{x:0,ry:.2,s:1.1,o:.4},{x:0,ry:.3,s:1.1,o:.12},{x:0,ry:.5,s:1.1,o:.4},{x:0,ry:-.28,s:1.1,o:.4},{x:0,ry:-.05,s:1.1,o:.12},{x:0,ry:.12,s:1.1,o:.4},{x:0,ry:.1,s:1.1,o:.4}];
+const pose={x:1,ry:-.42,s:.92};let asp=1.6,hx=8,fitK=1,mx=0,my=0,tx=0,ty=0;
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();asp=cam.aspect;hx=Math.tan(16*Math.PI/180)*DIST*asp*.3;fitK=Math.min(1,asp/1.5)}
+new ResizeObserver(fit).observe(stage);fit();
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2});
+window.glSet=i=>{const s=S[i]||S[0];gsap.to(pose,{x:s.x,ry:s.ry,s:s.s,duration:1.7,ease:'power3.inOut',overwrite:true});gsap.to(cv,{opacity:s.o,duration:1.2});
+cards.forEach((c,k)=>gsap.to(c.material,{opacity:(VIS[i]||[]).includes(k+1)?1:0,duration:.9}));gi=i;st.up(0)};
+const clock=new THREE.Clock();let fr=0;
+(function loop(){requestAnimationFrame(loop);if(document.hidden)return;const t=clock.getElapsedTime(),k=calm?0:1;
+mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+G.position.set(pose.x*hx*(asp>1.2?1:0),asp>1.2?0:-9,0);G.rotation.y=pose.ry+mx*.22;G.rotation.x=-.05+my*.07;G.scale.setScalar(pose.s*fitK);
+lap.position.y=Math.sin(t*.9)*.35*k;ph.position.y=3+Math.sin(t*1.1+1)*.5*k;seal.position.y=17.5+Math.sin(t*1.3)*.4*k;seal.rotation.y=Math.sin(t*.7)*.5*k-mx*.3;
+cards.forEach((c,i)=>c.position.y=CP[i][1]+Math.sin(t*.8+i)*.3*k);
+const a=pts.geometry.attributes.position;for(let i=0;i<N;i++){let y=a.array[i*3+1]+.012*k;if(y>36)y=-4;a.array[i*3+1]=y}a.needsUpdate=true;
+if(++fr%3===0)dash.up(t);
+R.render(scene,cam)})();
+$('#obj').style.display='none';
+window.glSet(+(($('#obj').dataset.s)||0));
+})();
+go(0);
+
+/* Arabian Nights : lecture du fichier audio choisi (Loi Land) */
+(function(){
+const scene=$('#mus').closest('.scene'),box=$('#mus'),nm=$('#musn');let ac,src,gain,name='';
+const label=t=>nm.textContent=t;
+function setOn(v){box.classList.toggle('on',v)}
+$('#musf').onclick=()=>$('#musi').click();
+$('#musi').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ name=f.name.replace(/\.[^.]+$/,'');label('Chargement…');
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  await ac.resume();
+  const buf=await new Promise((ok,ko)=>{f.arrayBuffer().then(ab=>ac.decodeAudioData(ab,ok,ko))});
+  if(src){try{src.stop()}catch(_){}}
+  gain=gain||Object.assign(ac.createGain(),{});gain.gain.value=1;gain.connect(ac.destination);
+  src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(gain);src.start(0);
+  label(name);setOn(true);
+ }catch(err){setOn(false);label('Format non lisible : choisissez un MP3, M4A, WAV ou OGG')}
+ e.target.value=''};
+$('#musinfo').onclick=async()=>{if(!ac||!src)return;if(ac.state==='running'){await ac.suspend();setOn(false)}else{await ac.resume();setOn(true)}};
+new MutationObserver(()=>{if(!scene.classList.contains('on')&&ac&&ac.state==='running'){ac.suspend();setOn(false)}}).observe(scene,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>
